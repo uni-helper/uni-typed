@@ -1,6 +1,6 @@
 {
   "name": "@uni-helper/uni-app-x-components",
-  "version": "0.0.0",
+  "version": "1.6.0",
   "description": "带有 TypeScript 类型的 uni-app-x 组件",
   "keywords": [
     "uni-app",

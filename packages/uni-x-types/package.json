@@ -1,6 +1,6 @@
 {
   "name": "@uni-helper/uni-x-types",
-  "version": "0.0.0",
+  "version": "1.6.0",
   "description": "为 uni-app-x、uni-ui-x 和 uni-cloud 组件提供 TypeScript 类型",
   "keywords": [
     "uni-app",
@@ -50,18 +50,18 @@
   },
   "dependencies": {
     "@uni-helper/uni-app-x-types": "workspace:*",
-    "@uni-helper/uni-ui-x-types": "workspace:*",
-    "@uni-helper/uni-cloud-x-types": "workspace:*"
+    "@uni-helper/uni-cloud-x-types": "workspace:*",
+    "@uni-helper/uni-ui-x-types": "workspace:*"
   },
   "devDependencies": {
     "vue": "catalog:"
   },
   "peerDependencies": {
     "@uni-helper/uni-app-x-types": "workspace:*",
+    "@uni-helper/uni-cloud-x-types": "workspace:*",
     "@uni-helper/uni-ui-x-types": "workspace:*",
     "typescript": "^5.0.0 || ^6.0.0",
-    "vue": "^3.4.21",
-    "@uni-helper/uni-cloud-x-types": "workspace:*"
+    "vue": "^3.4.21"
   },
   "engines": {
     "node": ">=14.18"

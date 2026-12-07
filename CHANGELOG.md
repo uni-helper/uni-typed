@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.6.0](https://github.com/uni-helper/uni-typed/compare/v1.5.0...v1.6.0) (2026-12-07)
+
+### Features
+
+* typecheck and test the x packages in a second program ([68e836d](https://github.com/uni-helper/uni-typed/commit/68e836d92ab014f26a1916dba489fbd19974f423)) - by @ModyQyW
+* **uni-app-x-components:** add uni-app-x component wrappers ([c20bc82](https://github.com/uni-helper/uni-typed/commit/c20bc82c54c80332dc60e8a8bb3cdf5700de595e)) - by @ModyQyW
+* **uni-app-x-types:** add uni-app-x component types ([4bbe000](https://github.com/uni-helper/uni-typed/commit/4bbe000fbeb252c6bdd25a8f1cb42ae7295dc37f)) - by @ModyQyW
+* **uni-cloud-x-components:** add the uni-app-x unicloud-db wrapper ([4676192](https://github.com/uni-helper/uni-typed/commit/4676192e8657aad04d5382ca7e22d8929c3a1db8)) - by @ModyQyW
+* **uni-cloud-x-types:** add uni-app-x unicloud-db types ([4f5cf34](https://github.com/uni-helper/uni-typed/commit/4f5cf34f21f4088deb18720be82161d8d966ae2b)) - by @ModyQyW
+* **uni-ui-x-components:** add uni-ui-x component wrappers ([cc9a2c8](https://github.com/uni-helper/uni-typed/commit/cc9a2c8334130b9ccf3ed690ca19edc0d77949de)) - by @ModyQyW
+* **uni-ui-x-types:** add uni-ui-x component types ([7f9b2c4](https://github.com/uni-helper/uni-typed/commit/7f9b2c4236fc2aea49d122e08a7adf72d0dd0748)) - by @ModyQyW
+* **uni-x-components:** add the uni-app-x component collection ([2070765](https://github.com/uni-helper/uni-typed/commit/20707653aa9569cfc685b90990493b1a160549b9)) - by @ModyQyW
+* **uni-x-types:** add the uni-app-x type collection ([dbec869](https://github.com/uni-helper/uni-typed/commit/dbec869e8f81489c8086636b56b49d4dffe74612)) - by @ModyQyW
+
+### Bug Fixes
+
+* **uni-app-types:** correct the text component docs ([66ddb77](https://github.com/uni-helper/uni-typed/commit/66ddb771fc5f27eca24f998881749aa154fbdd36)) - by @ModyQyW
+
 ## [1.5.0](https://github.com/uni-helper/uni-typed/compare/v1.4.2...v1.5.0) (2026-11-06)
 
 ### Features
