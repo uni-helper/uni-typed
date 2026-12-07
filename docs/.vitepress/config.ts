@@ -66,8 +66,15 @@ export default defineConfig({
           { text: "uni-components", link: "/guide/uni-components" },
           { text: "uni-app-x-types", link: "/guide/uni-app-x-types" },
           { text: "uni-ui-x-types", link: "/guide/uni-ui-x-types" },
+          { text: "uni-cloud-x-types", link: "/guide/uni-cloud-x-types" },
+          { text: "uni-x-types", link: "/guide/uni-x-types" },
           { text: "uni-app-x-components", link: "/guide/uni-app-x-components" },
           { text: "uni-ui-x-components", link: "/guide/uni-ui-x-components" },
+          {
+            text: "uni-cloud-x-components",
+            link: "/guide/uni-cloud-x-components",
+          },
+          { text: "uni-x-components", link: "/guide/uni-x-components" },
         ],
       },
       {

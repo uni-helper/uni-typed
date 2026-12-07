@@ -4,7 +4,8 @@
 
 ## 前置条件
 
-- Node.js 26（见 `.node-version` 与 `package.json` 的 `devEngines.runtime`）
+- Node.js 26（见 `.node-version`）
+- pnpm 12（见 `package.json` 的 `packageManager`）
 - [biome](https://biomejs.dev/) 负责格式化与 lint（配置见 `biome.json`）
 
 ```bash

@@ -4,10 +4,10 @@
 
 ## Project
 
-- 语言：TypeScript（strict，`moduleResolution: "Bundler"`）。根 `tsconfig.json` 的 `paths` 把所有 `@uni-helper/*` 映射到 `packages/*/src`，类型检查和测试都针对源码，不针对 `dist`。
-- 运行时：Node 26，只约束开发环境（`.node-version` 与根及各包 `package.json` 的 `devEngines`）。CI 另外跑 Node 22 / 24。
+- 语言：TypeScript（strict，`moduleResolution: "Bundler"`）。根 `tsconfig.json` 的 `paths` 把所有 `@uni-helper/*`（含 `@uni-helper/uni-app-types/volar-plugin` 这类子路径）映射到 `packages/*/src`，类型检查和测试都针对源码，不针对 `dist`。
+- 运行时：Node 26（见 `.node-version`）。CI 另外跑 Node 22 / 24。
+- 包管理器：pnpm 12（`packageManager` 字段锁定）。依赖版本集中在 `pnpm-workspace.yaml` 的 `catalog`，各包一律写 `catalog:`；`@dcloudio/*` 固定在 `3.0.0-5030420261029002`。
 - 工具链：tsdown 构建、vitest `--typecheck` 跑类型测试、biome 格式化与 lint、vue-tsc 类型检查、@lerna-lite/version 发版。
-- 工作区：`packages/*` 8 个发布包（均为 `@uni-helper/*`，`sideEffects: false`）+ `docs`（VitePress 文档站）+ `playground`（uni-app 示例工程）。
 - 工作区：`packages/*` 16 个发布包（8 个 uni-app + 8 个 uni-app-x，其中 2 个是集合包）（均为 `@uni-helper/*`，`sideEffects: false`）+ `docs`（VitePress 文档站）+ `playground`（uni-app 示例工程）。
 - peer 依赖：类型包 peer `typescript ^5||^6` 与 `vue ^3.0.0`；组件包对自身依赖的类型包同时 dep + peer（`vue ^3.4.21`）。
 
@@ -26,18 +26,20 @@ pnpm release      # lerna-lite version：main 分支按 conventional commits 定
 
 ## Architecture
 
-| 模块                            | 职责                                                                                                                                                                                                                                                                                     |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/uni-app-types`        | uni-app 组件类型，48 个组件。`src/<域>/` 一目录一域：ad、basic-components、canvas、events、form-components、map、media-components、navigation、page-property-configuration-node、view-containers、web-view；`common.ts` 放 `CommonProps`，`events/` 放事件基类；另带 `volar-plugin` 入口 |
-| `packages/uni-cloud-types`      | uni-cloud 组件类型，目前只有 `unicloud-db`                                                                                                                                                                                                                                               |
-| `packages/uni-ui-types`         | uni-ui 组件类型，60 个组件，`src/uni-<组件>.ts` 平铺                                                                                                                                                                                                                                     |
-| `packages/uni-types`            | 三个类型包的 `export type *` 集合，并转发 volar-plugin                                                                                                                                                                                                                                   |
-| `packages/uni-app-components`   | uni-app 组件的 Vue SFC 薄封装，48 个组件，入口 default export 一个 install 插件                                                                                                                                                                                                          |
-| `packages/uni-cloud-components` | 同上，只有 `unicloud-db`                                                                                                                                                                                                                                                                 |
-| `packages/uni-ui-components`    | 同上，60 个 uni-ui 组件                                                                                                                                                                                                                                                                  |
-| `packages/uni-components`       | 三个组件包的 `export *` 集合 + install 插件，自己没有 .vue                                                                                                                                                                                                                               |
-| `docs`                          | VitePress 中文文档站，每包一页指南                                                                                                                                                                                                                                                       |
-| `playground`                    | uni-app 示例工程，全平台 dev / build 脚本，经 exports map 解析到各包 `dist/`                                                                                                                                                                                                             |
+| 模块                              | 职责                                                                                                                                                                                                                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/uni-app-types`          | uni-app 组件类型，48 个组件。`src/<域>/` 一目录一域：ad、basic-components、canvas、events、form-components、map、media-components、navigation、page-property-configuration-node、view-containers、web-view；`common.ts` 放 `CommonProps`，`events/` 放事件基类；另带 `volar-plugin` 入口 |
+| `packages/uni-cloud-types`        | uni-cloud 组件类型，目前只有旧版 uni-app 的 `unicloud-db`                                                                                                                                                                                                                                |
+| `packages/uni-ui-types`           | uni-ui 组件类型，60 个组件，`src/uni-<组件>.ts` 平铺                                                                                                                                                                                                                                     |
+| `packages/uni-types`              | 三个类型包的 `export type *` 集合，并转发 volar-plugin                                                                                                                                                                                                                                   |
+| `packages/uni-app-components`     | uni-app 组件的 Vue SFC 薄封装，48 个组件，入口 default export 一个 install 插件                                                                                                                                                                                                          |
+| `packages/uni-cloud-components`   | 同上，只有 `unicloud-db`                                                                                                                                                                                                                                                                 |
+| `packages/uni-ui-components`      | 同上，60 个 uni-ui 组件                                                                                                                                                                                                                                                                  |
+| `packages/uni-components`         | 三个组件包的 `export *` 集合 + install 插件，自己没有 .vue                                                                                                                                                                                                                               |
+| `packages/uni-cloud-x-types`      | uni-app-x 版 `unicloud-db` 的类型。含元素方法（`loadData`、`loadMore` 等）                                                                                                                                                                                                               |
+| `packages/uni-cloud-x-components` | uni-app-x 版 `unicloud-db` 的 `.uvue` 封装，转发元素方法与插槽作用域                                                                                                                                                                                                                     |
+| `docs`                            | VitePress 中文文档站，每包一页指南                                                                                                                                                                                                                                                       |
+| `playground`                      | uni-app 示例工程，全平台 dev / build 脚本，经 exports map 解析到各包 `dist/`                                                                                                                                                                                                             |
 
 `uni-app` 的 `canvas`、`map`、`web-view` 各有独立域目录但只有一个 `index.ts`，组件定义直接写在里面，没有单独的 `src/<域>/<组件>.ts`。
 
@@ -68,7 +70,10 @@ pnpm release      # lerna-lite version：main 分支按 conventional commits 定
 - playground 经 exports map 解析到 `dist/`。`play:*` 先跑 `pnpm build`，再用 `concurrently -k` 同时启动包监听和 playground。不要串行写 `pnpm dev && ...`：`dev` 是监听，不会退出。直接 `pnpm -C playground dev` 会因 `dist` 缺失而失败。
 - CI（`.github/workflows/ci.yml`）跑 build / check / test / typecheck。Test 是唯一校验类型定义的关口，不要在本地跳过。
 - 根 tsconfig 的 `paths` 指向 `src`，类型测试通过不代表 tsdown 产物没坏；改构建配置时另外跑一次 `pnpm build`。
-- uni-app x 和 uni-ui x 没有对应的包，也不该加。那边组件类型由 uni-app x 编译器按 `XxxComponentPublicInstance` 规范产出，没有 tsconfig 或 `.d.ts` 接入点。有人提需求时指向 `docs/other/uni-app-x.md`。
+- uni-app-x、uni-ui-x 与 uni-cloud-x 各有类型包和组件包，共 8 个：`uni-app-x-types`、`uni-ui-x-types`、`uni-cloud-x-types`、`uni-app-x-components`、`uni-ui-x-components`、`uni-cloud-x-components`，以及集合包 `uni-x-types` 与 `uni-x-components`。它们只支持蒸汽模式。集合包纳入全部三个来源。
+- 八个 x 包与原来的 8 个包**不能进同一个 TS 程序**：两边都注册 `view`、`uni-rate` 这类全局标签，会报 TS2300/TS2717。根 `tsconfig.json` 排除 x 的包，改用 `tsconfig.x.json`；`pnpm typecheck` 与 `pnpm test` 都跑两遍。
+- x 包的清单不在三个地方重复写。`tsconfig.json` 的 `exclude`、`tsconfig.x.json` 的 `include`、根 `test` 脚本都用 `packages/uni*-x-*/` 模式。新加 x 包自动进入两个程序。
+- x 的组件包只发 `.uvue` 源码，不预编译，`build` 是 `exit 0`。蒸汽模式在编译期消除模板，预编译的 JS render 函数不可用。
 - `CHANGELOG.md` 在 biome 的忽略列表里，因为它是 lerna 生成的，重排后下次发版又会脏。要加新文件到忽略列表时，别顺手把 `docs/index.md` 那条 override 一起删掉。
 
 ## Conventions

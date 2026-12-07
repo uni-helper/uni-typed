@@ -4,16 +4,24 @@
 
 `@uni-helper/uni-typed` 是一个为 [uni-app](https://uniapp.dcloud.net.cn/) 打造的 TypeScript 支持库，包含几个子包：
 
-| 名称                                                       | 描述                                                                                                                                        |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [@uni-helper/uni-app-types](./uni-app-types)               | 为 Vue v3 uni-app 组件提供 TypeScript 类型。                                                                                                |
-| [@uni-helper/uni-cloud-types](./uni-cloud-types)           | 为 Vue v3 uni-cloud 组件提供 TypeScript 类型。                                                                                              |
-| [@uni-helper/uni-ui-types](./uni-ui-types)                 | 为 Vue v3 uni-ui 组件提供 TypeScript 类型。                                                                                                 |
-| [@uni-helper/uni-types](./uni-types)                       | 为 Vue v3 uni-app、uni-cloud 和 uni-ui 组件提供 TypeScript 类型支持，即以上三者的集合。                                                     |
-| [@uni-helper/uni-app-components](./uni-app-components)     | 基于 @uni-helper/uni-app-types 封装 Vue v3 uni-app 组件。                                                                                   |
-| [@uni-helper/uni-cloud-components](./uni-cloud-components) | 基于 @uni-helper/uni-cloud-types 封装 Vue v3 uni-cloud 组件。                                                                               |
-| [@uni-helper/uni-ui-components](./uni-ui-components)       | 基于 @uni-helper/uni-ui-types 封装 Vue v3 uni-ui 组件。                                                                                     |
-| [@uni-helper/uni-components](./uni-components)             | 基于 @uni-helper/uni-app-components、@uni-helper/uni-cloud-components 和 @uni-helper/uni-ui-components 封装 Vue v3 组件，即以上三者的集合。 |
+| 名称                                                           | 描述                                                                                                                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [@uni-helper/uni-app-types](./uni-app-types)                   | 为 Vue v3 uni-app 组件提供 TypeScript 类型。                                                                                                |
+| [@uni-helper/uni-cloud-types](./uni-cloud-types)               | 为 Vue v3 uni-cloud 组件提供 TypeScript 类型。                                                                                              |
+| [@uni-helper/uni-ui-types](./uni-ui-types)                     | 为 Vue v3 uni-ui 组件提供 TypeScript 类型。                                                                                                 |
+| [@uni-helper/uni-types](./uni-types)                           | 为 Vue v3 uni-app、uni-cloud 和 uni-ui 组件提供 TypeScript 类型支持，即以上三者的集合。                                                     |
+| [@uni-helper/uni-app-components](./uni-app-components)         | 基于 @uni-helper/uni-app-types 封装 Vue v3 uni-app 组件。                                                                                   |
+| [@uni-helper/uni-cloud-components](./uni-cloud-components)     | 基于 @uni-helper/uni-cloud-types 封装 Vue v3 uni-cloud 组件。                                                                               |
+| [@uni-helper/uni-ui-components](./uni-ui-components)           | 基于 @uni-helper/uni-ui-types 封装 Vue v3 uni-ui 组件。                                                                                     |
+| [@uni-helper/uni-components](./uni-components)                 | 基于 @uni-helper/uni-app-components、@uni-helper/uni-cloud-components 和 @uni-helper/uni-ui-components 封装 Vue v3 组件，即以上三者的集合。 |
+| [@uni-helper/uni-app-x-types](./uni-app-x-types)               | 为 uni-app-x 组件提供 TypeScript 类型，仅蒸汽模式。                                                                                         |
+| [@uni-helper/uni-ui-x-types](./uni-ui-x-types)                 | 为 uni-ui-x 组件提供 TypeScript 类型，仅蒸汽模式。                                                                                          |
+| [@uni-helper/uni-cloud-x-types](./uni-cloud-x-types)           | 为 uni-app-x 的 unicloud-db 组件提供 TypeScript 类型，仅蒸汽模式。                                                                          |
+| [@uni-helper/uni-x-types](./uni-x-types)                       | 以上三者加 @uni-helper/uni-cloud-x-types 的集合。                                                                                           |
+| [@uni-helper/uni-app-x-components](./uni-app-x-components)     | 基于 @uni-helper/uni-app-x-types 封装 uni-app-x 组件，发 `.uvue` 源码。                                                                     |
+| [@uni-helper/uni-ui-x-components](./uni-ui-x-components)       | 基于 @uni-helper/uni-ui-x-types 封装 uni-ui-x 组件，发 `.uvue` 源码。                                                                       |
+| [@uni-helper/uni-cloud-x-components](./uni-cloud-x-components) | 基于 @uni-helper/uni-cloud-x-types 封装 uni-app-x 的 unicloud-db，发 `.uvue` 源码。                                                         |
+| [@uni-helper/uni-x-components](./uni-x-components)             | 以上三者加 @uni-helper/uni-cloud-x-components 的集合。                                                                                      |
 
 最后 8 个包只支持蒸汽（Vapor）模式，见 [uni-app-x-types](./uni-app-x-types)。
 
