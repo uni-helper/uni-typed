@@ -1,18 +1,3 @@
-import { existsSync } from "node:fs";
-import { rm } from "node:fs/promises";
-import { defineConfig } from "tsdown";
+import { typesConfig } from "../../tsdown.config.base.ts";
 
-export default defineConfig({
-  entry: ["./src/index.ts"],
-  dts: true,
-  format: ["esm", "cjs"],
-  hooks: {
-    "build:done": async () => {
-      await Promise.all(
-        ["./dist/index.cjs", "./dist/index.mjs"]
-          .filter((path) => existsSync(path))
-          .map((path) => rm(path, { force: true })),
-      );
-    },
-  },
-});
+export default typesConfig();

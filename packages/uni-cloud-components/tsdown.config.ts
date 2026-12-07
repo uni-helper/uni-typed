@@ -1,10 +1,3 @@
-import { defineConfig } from "tsdown";
-import Vue from "unplugin-vue/rolldown";
+import { componentsConfig } from "../../tsdown.config.base.ts";
 
-export default defineConfig({
-  entry: ["./src/**/*.ts"],
-  dts: { vue: true },
-  format: ["esm", "cjs"],
-  platform: "neutral",
-  plugins: [Vue({ isProduction: false })],
-});
+export default componentsConfig({ vue: true });
