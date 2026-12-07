@@ -10,6 +10,9 @@
         "./packages/uni-app-components/src/index.ts"
       ],
       "@uni-helper/uni-app-types": ["./packages/uni-app-types/src/index.ts"],
+      "@uni-helper/uni-app-types/volar-plugin": [
+        "./packages/uni-app-types/src/volar-plugin.ts"
+      ],
       "@uni-helper/uni-cloud-types": [
         "./packages/uni-cloud-types/src/index.ts"
       ],
@@ -27,8 +30,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "types": ["node", "@dcloudio/types"]
+    "types": ["node", "@dcloudio/types"],
+    "allowImportingTsExtensions": true
   },
   "include": ["packages/**/*.ts", "packages/**/*.d.ts", "packages/**/*.vue"],
-  "exclude": ["**/node_modules/**", "**/dist/**", "**/playground/**"]
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/playground/**",
+    "packages/uni*-x-*/**"
+  ]
 }

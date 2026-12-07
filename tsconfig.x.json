@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ESNext",
+    "resolveJsonModule": true,
+    "paths": {
+      "@uni-helper/uni-app-x-types": [
+        "./packages/uni-app-x-types/src/index.ts"
+      ],
+      "@uni-helper/uni-ui-x-types": ["./packages/uni-ui-x-types/src/index.ts"],
+      "@uni-helper/uni-app-x-components": [
+        "./packages/uni-app-x-components/src/index.ts"
+      ],
+      "@uni-helper/uni-ui-x-components": [
+        "./packages/uni-ui-x-components/src/index.ts"
+      ],
+      "@uni-helper/uni-x-types": ["./packages/uni-x-types/src/index.ts"],
+      "@uni-helper/uni-x-components": [
+        "./packages/uni-x-components/src/index.ts"
+      ],
+      "@uni-helper/uni-cloud-x-types": [
+        "./packages/uni-cloud-x-types/src/index.ts"
+      ],
+      "@uni-helper/uni-cloud-x-components": [
+        "./packages/uni-cloud-x-components/src/index.ts"
+      ]
+    },
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["packages/uni*-x-*/**/*.ts", "packages/uni*-x-*/**/*.d.ts"],
+  "exclude": ["**/node_modules/**", "**/dist/**"]
+}
