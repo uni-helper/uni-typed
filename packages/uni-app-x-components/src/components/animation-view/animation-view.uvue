@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { AnimationViewProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "AnimationView",
+});
+
+const props = defineProps<AnimationViewProps>();
+</script>
+
+<template>
+  <animation-view v-bind="props">
+    <slot></slot>
+  </animation-view>
+</template>

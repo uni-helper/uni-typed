@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ViewProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "View",
+});
+
+const props = defineProps<ViewProps>();
+</script>
+
+<template>
+  <view v-bind="props">
+    <slot></slot>
+  </view>
+</template>

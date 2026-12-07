@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { SnapshotProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "Snapshot",
+});
+
+const props = defineProps<SnapshotProps>();
+</script>
+
+<template>
+  <snapshot v-bind="props">
+    <slot></slot>
+  </snapshot>
+</template>

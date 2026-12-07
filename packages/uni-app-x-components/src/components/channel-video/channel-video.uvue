@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ChannelVideoProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ChannelVideo",
+});
+
+const props = defineProps<ChannelVideoProps>();
+</script>
+
+<template>
+  <channel-video v-bind="props">
+    <slot></slot>
+  </channel-video>
+</template>

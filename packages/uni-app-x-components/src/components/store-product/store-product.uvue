@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { StoreProductProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "StoreProduct",
+});
+
+const props = defineProps<StoreProductProps>();
+</script>
+
+<template>
+  <store-product v-bind="props">
+    <slot></slot>
+  </store-product>
+</template>

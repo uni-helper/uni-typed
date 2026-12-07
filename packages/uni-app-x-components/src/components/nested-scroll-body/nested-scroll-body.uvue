@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { NestedScrollBodyProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "NestedScrollBody",
+});
+
+const props = defineProps<NestedScrollBodyProps>();
+</script>
+
+<template>
+  <nested-scroll-body v-bind="props">
+    <slot></slot>
+  </nested-scroll-body>
+</template>

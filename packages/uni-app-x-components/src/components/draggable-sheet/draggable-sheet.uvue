@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { DraggableSheetProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "DraggableSheet",
+});
+
+const props = defineProps<DraggableSheetProps>();
+</script>
+
+<template>
+  <draggable-sheet v-bind="props">
+    <slot></slot>
+  </draggable-sheet>
+</template>

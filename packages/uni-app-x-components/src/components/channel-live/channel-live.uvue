@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ChannelLiveProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ChannelLive",
+});
+
+const props = defineProps<ChannelLiveProps>();
+</script>
+
+<template>
+  <channel-live v-bind="props">
+    <slot></slot>
+  </channel-live>
+</template>

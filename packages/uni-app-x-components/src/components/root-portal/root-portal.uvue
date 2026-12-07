@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { RootPortalProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "RootPortal",
+});
+
+const props = defineProps<RootPortalProps>();
+</script>
+
+<template>
+  <root-portal v-bind="props">
+    <slot></slot>
+  </root-portal>
+</template>

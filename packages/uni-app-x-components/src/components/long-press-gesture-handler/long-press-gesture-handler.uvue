@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { LongPressGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "LongPressGestureHandler",
+});
+
+const props = defineProps<LongPressGestureHandlerProps>();
+</script>
+
+<template>
+  <long-press-gesture-handler v-bind="props">
+    <slot></slot>
+  </long-press-gesture-handler>
+</template>

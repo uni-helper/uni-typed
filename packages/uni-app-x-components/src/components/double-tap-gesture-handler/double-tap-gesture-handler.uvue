@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { DoubleTapGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "DoubleTapGestureHandler",
+});
+
+const props = defineProps<DoubleTapGestureHandlerProps>();
+</script>
+
+<template>
+  <double-tap-gesture-handler v-bind="props">
+    <slot></slot>
+  </double-tap-gesture-handler>
+</template>

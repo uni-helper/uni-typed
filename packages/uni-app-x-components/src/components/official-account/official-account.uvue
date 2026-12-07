@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { OfficialAccountProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "OfficialAccount",
+});
+
+const props = defineProps<OfficialAccountProps>();
+</script>
+
+<template>
+  <official-account v-bind="props">
+    <slot></slot>
+  </official-account>
+</template>

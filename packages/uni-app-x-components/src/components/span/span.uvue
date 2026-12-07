@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { SpanProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "Span",
+});
+
+const props = defineProps<SpanProps>();
+</script>
+
+<template>
+  <span v-bind="props">
+    <slot></slot>
+  </span>
+</template>

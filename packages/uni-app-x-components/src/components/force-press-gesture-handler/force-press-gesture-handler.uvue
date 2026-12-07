@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ForcePressGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ForcePressGestureHandler",
+});
+
+const props = defineProps<ForcePressGestureHandlerProps>();
+</script>
+
+<template>
+  <force-press-gesture-handler v-bind="props">
+    <slot></slot>
+  </force-press-gesture-handler>
+</template>

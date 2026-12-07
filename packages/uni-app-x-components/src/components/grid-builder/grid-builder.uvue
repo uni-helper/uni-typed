@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { GridBuilderProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "GridBuilder",
+});
+
+const props = defineProps<GridBuilderProps>();
+</script>
+
+<template>
+  <grid-builder v-bind="props">
+    <slot></slot>
+  </grid-builder>
+</template>

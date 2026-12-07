@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { OpenContainerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "OpenContainer",
+});
+
+const props = defineProps<OpenContainerProps>();
+</script>
+
+<template>
+  <open-container v-bind="props">
+    <slot></slot>
+  </open-container>
+</template>

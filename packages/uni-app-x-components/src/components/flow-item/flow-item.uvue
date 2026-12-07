@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { FlowItemProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "FlowItem",
+});
+
+const props = defineProps<FlowItemProps>();
+</script>
+
+<template>
+  <flow-item v-bind="props">
+    <slot></slot>
+  </flow-item>
+</template>

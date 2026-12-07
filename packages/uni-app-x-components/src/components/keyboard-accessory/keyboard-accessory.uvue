@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { KeyboardAccessoryProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "KeyboardAccessory",
+});
+
+const props = defineProps<KeyboardAccessoryProps>();
+</script>
+
+<template>
+  <keyboard-accessory v-bind="props">
+    <slot></slot>
+  </keyboard-accessory>
+</template>

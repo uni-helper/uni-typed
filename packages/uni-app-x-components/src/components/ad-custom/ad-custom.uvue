@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { AdCustomProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "AdCustom",
+});
+
+const props = defineProps<AdCustomProps>();
+</script>
+
+<template>
+  <ad-custom v-bind="props">
+    <slot></slot>
+  </ad-custom>
+</template>

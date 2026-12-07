@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { NestedScrollHeaderProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "NestedScrollHeader",
+});
+
+const props = defineProps<NestedScrollHeaderProps>();
+</script>
+
+<template>
+  <nested-scroll-header v-bind="props">
+    <slot></slot>
+  </nested-scroll-header>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { StoreHomeProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "StoreHome",
+});
+
+const props = defineProps<StoreHomeProps>();
+</script>
+
+<template>
+  <store-home v-bind="props">
+    <slot></slot>
+  </store-home>
+</template>

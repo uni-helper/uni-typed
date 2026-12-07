@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { PanGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "PanGestureHandler",
+});
+
+const props = defineProps<PanGestureHandlerProps>();
+</script>
+
+<template>
+  <pan-gesture-handler v-bind="props">
+    <slot></slot>
+  </pan-gesture-handler>
+</template>

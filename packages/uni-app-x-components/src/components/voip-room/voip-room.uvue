@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { VoipRoomProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "VoipRoom",
+});
+
+const props = defineProps<VoipRoomProps>();
+</script>
+
+<template>
+  <voip-room v-bind="props">
+    <slot></slot>
+  </voip-room>
+</template>

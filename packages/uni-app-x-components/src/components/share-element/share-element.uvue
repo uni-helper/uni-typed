@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ShareElementProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ShareElement",
+});
+
+const props = defineProps<ShareElementProps>();
+</script>
+
+<template>
+  <share-element v-bind="props">
+    <slot></slot>
+  </share-element>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { StickyHeaderProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "StickyHeader",
+});
+
+const props = defineProps<StickyHeaderProps>();
+</script>
+
+<template>
+  <sticky-header v-bind="props">
+    <slot></slot>
+  </sticky-header>
+</template>

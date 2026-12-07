@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { LoadingProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "Loading",
+});
+
+const props = defineProps<LoadingProps>();
+</script>
+
+<template>
+  <loading v-bind="props">
+    <slot></slot>
+  </loading>
+</template>

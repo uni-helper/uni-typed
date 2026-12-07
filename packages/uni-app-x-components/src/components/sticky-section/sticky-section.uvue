@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { StickySectionProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "StickySection",
+});
+
+const props = defineProps<StickySectionProps>();
+</script>
+
+<template>
+  <sticky-section v-bind="props">
+    <slot></slot>
+  </sticky-section>
+</template>

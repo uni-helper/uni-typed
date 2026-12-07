@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { NativeViewProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "NativeView",
+});
+
+const props = defineProps<NativeViewProps>();
+</script>
+
+<template>
+  <native-view v-bind="props">
+    <slot></slot>
+  </native-view>
+</template>

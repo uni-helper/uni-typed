@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { HorizontalDragGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "HorizontalDragGestureHandler",
+});
+
+const props = defineProps<HorizontalDragGestureHandlerProps>();
+</script>
+
+<template>
+  <horizontal-drag-gesture-handler v-bind="props">
+    <slot></slot>
+  </horizontal-drag-gesture-handler>
+</template>

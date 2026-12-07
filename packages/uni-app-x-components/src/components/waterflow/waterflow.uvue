@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { WaterflowProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "Waterflow",
+});
+
+const props = defineProps<WaterflowProps>();
+</script>
+
+<template>
+  <waterflow v-bind="props">
+    <slot></slot>
+  </waterflow>
+</template>

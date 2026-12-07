@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { FunctionalPageNavigatorProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "FunctionalPageNavigator",
+});
+
+const props = defineProps<FunctionalPageNavigatorProps>();
+</script>
+
+<template>
+  <functional-page-navigator v-bind="props">
+    <slot></slot>
+  </functional-page-navigator>
+</template>

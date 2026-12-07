@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ScaleGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ScaleGestureHandler",
+});
+
+const props = defineProps<ScaleGestureHandlerProps>();
+</script>
+
+<template>
+  <scale-gesture-handler v-bind="props">
+    <slot></slot>
+  </scale-gesture-handler>
+</template>

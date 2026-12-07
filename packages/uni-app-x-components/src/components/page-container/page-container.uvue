@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { PageContainerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "PageContainer",
+});
+
+const props = defineProps<PageContainerProps>();
+</script>
+
+<template>
+  <page-container v-bind="props">
+    <slot></slot>
+  </page-container>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { TapGestureHandlerProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "TapGestureHandler",
+});
+
+const props = defineProps<TapGestureHandlerProps>();
+</script>
+
+<template>
+  <tap-gesture-handler v-bind="props">
+    <slot></slot>
+  </tap-gesture-handler>
+</template>

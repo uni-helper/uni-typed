@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ListBuilderProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ListBuilder",
+});
+
+const props = defineProps<ListBuilderProps>();
+</script>
+
+<template>
+  <list-builder v-bind="props">
+    <slot></slot>
+  </list-builder>
+</template>

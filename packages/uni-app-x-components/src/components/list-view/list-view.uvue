@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { ListViewProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "ListView",
+});
+
+const props = defineProps<ListViewProps>();
+</script>
+
+<template>
+  <list-view v-bind="props">
+    <slot></slot>
+  </list-view>
+</template>

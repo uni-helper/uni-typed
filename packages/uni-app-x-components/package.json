@@ -1,0 +1,53 @@
+{
+  "name": "@uni-helper/uni-app-x-components",
+  "version": "0.0.0",
+  "description": "带有 TypeScript 类型的 uni-app-x 组件",
+  "keywords": [
+    "uni-app",
+    "uniapp",
+    "uni-app-x",
+    "types",
+    "component"
+  ],
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./components/*": "./src/components/*/index.ts",
+    "./components": "./src/components/index.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "src",
+    "shims-vue.d.ts"
+  ],
+  "scripts": {
+    "build": "exit 0",
+    "build-post": "exit 0",
+    "prepublishOnly": "exit 0",
+    "dev": "exit 0"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "@uni-helper/uni-app-x-types": "workspace:*",
+    "typescript": "^5.0.0 || ^6.0.0",
+    "vue": "^3.4.21"
+  },
+  "engines": {
+    "node": ">=14.18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@uni-helper/uni-app-x-types": "workspace:*"
+  },
+  "module": "./src/index.ts"
+}

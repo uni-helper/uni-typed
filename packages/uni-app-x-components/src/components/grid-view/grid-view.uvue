@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { GridViewProps } from "@uni-helper/uni-app-x-types";
+
+defineOptions({
+  name: "GridView",
+});
+
+const props = defineProps<GridViewProps>();
+</script>
+
+<template>
+  <grid-view v-bind="props">
+    <slot></slot>
+  </grid-view>
+</template>
