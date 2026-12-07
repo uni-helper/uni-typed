@@ -1,44 +1,48 @@
-# uni-app x 与 uni-ui x
+# uni-app-x 与 uni-ui-x
 
 ## 结论
 
-本仓库目前不提供 uni-app x 和 uni-ui x 的类型包。原因在 uni-app x 的类型机制本身：它没有可以接入的类型包入口。
+本仓库提供 8 个 x 包：
 
-## uni-ui x 是什么
 
-uni-ui x 是 DCloud 为 uni-app x 提供的扩展组件库，随 HBuilderX 5.08 发版（5.07 上部分组件在部分平台存在兼容性问题）。源码在 <https://gitcode.com/dcloud/uni-ui-x>，组件清单见[官方页面](https://doc.dcloud.net.cn/uni-app-x/component/uni-ui-x/)。
+x 的 8 个包**只服务蒸汽（Vapor）模式**。
 
-官方对两个库的关系写得很直接：「uni-ui x 是全新设计的，与为 uni-app 做的 uni-ui 不同」「uni-ui 无法直接升级 uni-ui x，组件名称、用法都有变化」。所以 `@uni-helper/uni-ui-types` 和 uni-ui x 没有关系，两者不能互相替代。
+`unicloud-db` 有两个版本。旧版归 `uni-cloud-types` 与 `uni-cloud-components`。x 版归 `uni-cloud-x-types` 与 `uni-cloud-x-components`。两个版本不能进同一个程序：它们都声明 `UniHelper.UnicloudDb`，编译报 TS2300。官方文档里两边的属性表不同，见 [uni-cloud-x-types](/guide/uni-cloud-x-types)。
 
-## 为什么不能照搬本仓库的做法
+## 为什么只能服务蒸汽模式
 
-本仓库的类型包靠两件事生效：
+类型检查由 `vue-tsc` 完成，它需要能解析 `<script>` 的内容。实测：
 
-- `declare global { namespace UniHelper }` 提供 `UniHelper.XxxProps` 这类命名空间类型
-- `declare module "vue" { GlobalComponents }` 把组件标签注册进 Vue 的类型系统
+| `<script>`   | 模板类型检查           |
+| ------------ | ---------------------- |
+| 无 script    | 生效                   |
+| `lang="ts"`  | 生效                   |
+| `lang="uts"` | 不生效，整个文件被跳过 |
+| `lang="js"`  | 不生效                 |
+| 省略 `lang`  | 不生效（按 js 处理）   |
 
-两者都要求项目里有 Volar 或 vue-tsc 在检查 `.vue` 模板。uni-app x 的链路完全不同：
+蒸汽模式从 HBuilderX 5.31 起把 `lang` 默认值改为 `ts`，正好落在可检查区间。VDOM 模式要求 `lang="uts"`，用不上。
 
-1. 组件的类型命名规范是「组件标签名首字母大写，驼峰 + `ComponentPublicInstance`」。例如 `<uni-data-checkbox/>` 对应的类型是 `UniDataCheckboxComponentPublicInstance`，由 uni-app x 编译器自己产出，见[组件文档](https://doc.dcloud.net.cn/uni-app-x/vue/component.html)。
-2. `.uvue` 的 script 在 VDOM 模式下 `lang` 只能写 `uts`，Android 平台按 uts2kt 执行并要求强类型；蒸汽模式按 JS 运行，本来就不要求强类型。
-3. 官方[工程化页面](https://doc.dcloud.net.cn/uni-app-x/worktile/)写明「uni-app x 不支持 cli 创建项目」「uni-app x 上还不支持 eslint 相关的插件」。没有 tsconfig，没有 vue-tsc，也没有 `compilerOptions.types` 这样的入口。
+## 两个必须配的开关
 
-也就是说，发布一个 `@uni-helper/uni-ui-x-types` 之后，没有任何编译器会读它。
+1. `tsconfig.json` 的 `compilerOptions.types` 加上对应包。
+2. `tsconfig.json` 的 `vueCompilerOptions.extensions` 加上 `".uvue"`。Volar 默认只处理 `.vue`；漏了这一项，`vue-tsc` 会静默跳过全部 `.uvue`，没有任何报错。
 
-## 组件封装包也做不出来
+## 为什么和 uni-app 的包不能同时装
 
-组件包存在的意义是给「运行时存在、类型缺失」的组件套一层带类型的 Vue SFC。uni-ui x 只发 `.uvue` 文件：
+两边都往 `UniHelper` 命名空间和 Vue 的 `GlobalComponents` 里注册同名条目（`view`、`text`、`uni-rate` 等），同一个 TS 程序里会报大量 `TS2300` 与 `TS2717`。本仓库因此把 x 的四个包放进独立的 `tsconfig.x.json`。
 
-- uni-app（Vue 3）编译不了 `.uvue`，包一层之后在 uni-app 项目里也用不上；
-- uni-app x 侧靠 easycom 从 `uni_modules` 自动引入，不需要注册和包装。
 
-## 现在能拿到什么
+## 组件包为什么不预编译
 
-- 把 uni-ui x 装进 `uni_modules` 后，HBuilderX 直接读组件源码给提示，不需要额外的类型包。
-- 需要确认某个属性的含义和默认值时，查[官方组件页](https://doc.dcloud.net.cn/uni-app-x/component/uni-ui-x/)。
-- 等 DCloud 给 uni-app x 提供基于 tsconfig 或 `.d.ts` 的类型机制，再回到这里考虑加包。
 
-## 相关
+`node_modules` 下的 easycom 有已知问题，官方文档建议把组件目录复制到 `uni_modules`。
 
-- 本项目支持的组件类型包：[uni-app-types](/guide/uni-app-types)、[uni-cloud-types](/guide/uni-cloud-types)、[uni-ui-types](/guide/uni-ui-types)
-- 有具体使用场景需要记录，请到 [GitHub Issues](https://github.com/uni-helper/uni-typed/issues) 说明
+## 数据来源
+
+- 内置组件：官方文档仓库 `dcloudio/unidocs-uni-app-x-zh` 的 `docs/.vuepress/utils/utsComJson.json`。
+
+## 已知限制
+
+- kebab-case 绑定（`:hover-class`）不检查属性类型，这是 Vue 的限制。用 camelCase 或 `v-bind` 对象。
+- 文档没写结构的字段落成 `any`。

@@ -1,5 +1,8 @@
 <script setup>
-import { version } from '../../lerna.json'
+import { version as appTypesVersion } from '../../packages/uni-app-types/package.json'
+import { version as cloudTypesVersion } from '../../packages/uni-cloud-types/package.json'
+import { version as uiTypesVersion } from '../../packages/uni-ui-types/package.json'
+import { version as typesVersion } from '../../packages/uni-types/package.json'
 </script>
 
 # FAQ
@@ -14,16 +17,16 @@ Volar、TypeScript、Vue 等开源项目的目标是与开放标准（即 W3C We
 
 截至 2026-11-02，经实测确定，以下版本组合可正常实现类型提示。
 
-| 依赖                        | 版本                    |
-| --------------------------- | ----------------------- |
-| Volar                       | v3.3.14                 |
-| TypeScript                  | v6.0.3                  |
-| Vue                         | v3.4.38                 |
-| @dcloudio/*                 | v3.0.0-5000720260410001 |
-| @uni-helper/uni-app-types   | {{version}}             |
-| @uni-helper/uni-cloud-types | {{version}}             |
-| @uni-helper/uni-ui-types    | {{version}}             |
-| @uni-helper/uni-types       | {{version}}             |
+| 依赖                        | 版本                     |
+| --------------------------- | ------------------------ |
+| Volar                       | v3.3.14                  |
+| TypeScript                  | v6.0.3                   |
+| Vue                         | v3.4.38                  |
+| @dcloudio/*                 | v3.0.0-5030420261029002  |
+| @uni-helper/uni-app-types   | v{{ appTypesVersion }}   |
+| @uni-helper/uni-cloud-types | v{{ cloudTypesVersion }} |
+| @uni-helper/uni-ui-types    | v{{ uiTypesVersion }}    |
+| @uni-helper/uni-types       | v{{ typesVersion }}      |
 
 ## 如何确认 Volar 版本？
 
