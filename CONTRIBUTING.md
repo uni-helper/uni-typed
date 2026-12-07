@@ -5,7 +5,6 @@
 ## 前置条件
 
 - Node.js 26（见 `.node-version` 与 `package.json` 的 `devEngines.runtime`）
-- pnpm 12.16.1（见 `package.json` 的 `packageManager` 与 `devEngines.packageManager`）
 - [biome](https://biomejs.dev/) 负责格式化与 lint（配置见 `biome.json`）
 
 ```bash
@@ -57,7 +56,7 @@ pnpm typecheck   # vue-tsc 类型检查
 pnpm check       # biome 只读检查
 ```
 
-`pnpm test` 是唯一校验类型定义的关口。每个组件类型文件在 `test/` 下有同名用例，断言导出的类型与 `UniHelper.*` 全局镜像一致。CI 目前只跑 build / check / typecheck，Test 步骤被注释掉，本地不跑就没人跑。
+`pnpm test` 是唯一校验类型定义的关口。每个组件类型文件在 `test/` 下有同名用例，断言导出的类型与 `UniHelper.*` 全局镜像一致。每个有自有属性的组件还要固定一个属性的具体类型，否则取值改错也测不出来。CI 跑 build / check / test / typecheck。
 
 如果 `pnpm check` 报的是你没碰过的文件（`README.md`、各 `CHANGELOG.md`、`pnpm-workspace.yaml`、`playground/src/uni.scss`），那是这些文件早于当前 biome 版本格式化留下的差异，和你的改动无关，可以不管。
 
@@ -102,7 +101,7 @@ pnpm check       # biome 只读检查
 - 一个 PR 只解决一个问题，聚焦改动范围。
 - 描述改动内容，并附对应的官方文档链接。
 - 涉及类型变更时，同步更新测试用例与文档站。
-- CI 会在 Ubuntu / macOS / Windows × Node 22 / 24 / 26 上运行 `build`、`check`、`typecheck`，需全部通过。
+- CI 会在 Ubuntu / macOS / Windows × Node 22 / 24 / 26 上运行 `build`、`check`、`test`、`typecheck`，需全部通过。
 
 ## 发布
 

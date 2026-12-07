@@ -37,6 +37,8 @@
 | [@uni-helper/uni-ui-components](https://github.com/uni-helper/uni-typed/tree/main/packages/uni-ui-components)       | 基于 @uni-helper/uni-ui-types 封装 Vue v3 uni-ui 组件。                                                                                     |
 | [@uni-helper/uni-components](https://github.com/uni-helper/uni-typed/tree/main/packages/uni-components)             | 基于 @uni-helper/uni-app-components、@uni-helper/uni-cloud-components 和 @uni-helper/uni-ui-components 封装 Vue v3 组件，即以上三者的集合。 |
 
+uni-app-x 与 uni-ui-x 另有一组包：`uni-app-x-types`、`uni-ui-x-types`、`uni-cloud-x-types`、`uni-x-types`，以及对应的 `*-components` 包。它们只支持蒸汽（Vapor）模式，见 [uni-app-x 文档](https://github.com/uni-helper/uni-typed/blob/main/docs/other/uni-app-x.md)。
+
 ## 安装
 
 ```shell

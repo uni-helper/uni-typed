@@ -10,14 +10,17 @@ description: 对照官方文档同步 packages 里的组件类型。用户提到
 
 ## 改哪个包、看哪份文档
 
-| 包                 | 唯一真源                                                                                                        |
-| ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `uni-app-types`    | <https://uniapp.dcloud.net.cn/component/> 及各组件子页                                                          |
-| `uni-ui-types`     | <https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html> 及各组件子页；默认值再对一遍 `@dcloudio/uni-ui` 源码 |
-| `uni-cloud-types`  | <https://doc.dcloud.net.cn/uniCloud/unicloud-db.html>                                                           |
-| `uni-*-components` | 不含类型定义，类型包改了不用跟着改                                                                              |
+| 包                  | 唯一真源                                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `uni-app-types`     | <https://uniapp.dcloud.net.cn/component/> 及各组件子页                                                            |
+| `uni-ui-types`      | <https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html> 及各组件子页；默认值再对一遍 `@dcloudio/uni-ui` 源码   |
+| `uni-cloud-types`   | <https://doc.dcloud.net.cn/uniCloud/unicloud-db.html>                                                             |
+| `uni-app-x-types`   | uni-app-x 官方文档仓库的 `docs/.vuepress/utils/utsComJson.json`                                                   |
+| `uni-cloud-x-types` | <https://doc.dcloud.net.cn/uni-app-x/component/unicloud-db.html>                                                  |
+| `uni-ui-x-types`    | <https://doc.dcloud.net.cn/uni-app-x/component/uni-ui-x/>；属性与默认值再对一遍 gitcode 的 `dcloud/uni-ui-x` 源码 |
+| `uni-*-components`  | 不含类型定义，类型包改了不用跟着改                                                                                |
 
-uni-app x 和 uni-ui x（`doc.dcloud.net.cn/uni-app-x/`）不在范围内，`docs/other/uni-app-x.md` 里写了原因：那边的组件类型由 uni-app x 编译器按 `XxxComponentPublicInstance` 规范产出，没有 tsconfig 或 `.d.ts` 的接入点，发布类型包也没人消费。
+uni-app x 与 uni-ui x 各有自己的类型包，不在旧包的范围内。`uni-app-x-types` 与 `uni-ui-x-types` 只服务蒸汽（Vapor）模式。`unicloud-db` 有两个版本。旧版归 `uni-cloud-types`，x 版归 `uni-cloud-x-types`。两个版本不能进同一个程序。
 
 ## 文档里怎么取数据
 
