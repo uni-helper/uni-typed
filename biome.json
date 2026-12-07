@@ -14,8 +14,7 @@
       "!**/package.json",
       "!lerna.json",
       "!**/CHANGELOG.md",
-      "!**/banner.svg",
-      "!**/CHANGELOG.md"
+      "!**/banner.svg"
     ]
   },
   "assist": {

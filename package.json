@@ -39,11 +39,12 @@
     "docs:dev": "pnpm -C docs run dev",
     "docs:preview": "pnpm -C docs run preview",
     "fix": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
-    "play:h5": "pnpm dev && pnpm -C playground run dev:h5",
-    "play:mp-weixin": "pnpm dev && pnpm -C playground run dev:mp-weixin",
+    "play:h5": "pnpm build && concurrently -k -n packages,playground \"pnpm --filter=./packages/* --parallel run dev\" \"pnpm -C playground run dev:h5\"",
+    "play:mp-weixin": "pnpm build && concurrently -k -n packages,playground \"pnpm --filter=./packages/* --parallel run dev\" \"pnpm -C playground run dev:mp-weixin\"",
     "release": "lerna version",
     "test": "vitest run --typecheck",
     "typecheck": "vue-tsc --noEmit"
+    "test": "vitest run --typecheck --exclude 'packages/uni*-x-*/**' && vitest run --typecheck --typecheck.tsconfig tsconfig.x.json --typecheck.include 'packages/uni*-x-*/test/**/*.test-d.ts'",
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
@@ -51,6 +52,7 @@
     "@lerna-lite/cli": "catalog:",
     "@lerna-lite/version": "catalog:",
     "@types/node": "catalog:",
+    "concurrently": "catalog:",
     "conventional-changelog-conventionalcommits": "catalog:",
     "rimraf": "catalog:",
     "tsdown": "catalog:",
