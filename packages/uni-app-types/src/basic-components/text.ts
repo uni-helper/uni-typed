@@ -156,9 +156,11 @@ declare module "vue/jsx-runtime" {
 declare module "vue" {
   interface IntrinsicElementAttributes {
     /**
-     * 进度条
-     * ***
-     * [👉🏻点击查看组件文档](https://uniapp.dcloud.net.cn/component/progress.html)
+     * 文本组件
+     *
+     * 用于包裹文本内容
+     *
+     * [👉🏻点击查看组件文档](https://uniapp.dcloud.net.cn/component/text.html)
      * |
      * [Netlify 使用说明](https://uni-typed.netlify.app/)
      * |
