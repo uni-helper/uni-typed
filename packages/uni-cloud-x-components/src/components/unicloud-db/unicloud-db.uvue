@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import type {
+  UnicloudDbAddOptions,
+  UnicloudDbElement,
+  UnicloudDbLoadDataOptions,
+  UnicloudDbProps,
+  UnicloudDbSlotScope,
+  UnicloudDbUpdateOptions,
+} from "@uni-helper/uni-cloud-x-types";
+import { computed, ref } from "vue";
+
+defineOptions({
+  name: "UnicloudDb",
+});
+
+// ref 由模板上的 ref="inner" 占用。排除它，避免 v-bind 覆盖。
+const props = defineProps<Omit<UnicloudDbProps, "ref">>();
+
+// 声明自己的插槽，插槽作用域与内置元素一致。
+defineSlots<{
+  default?: (scope: UnicloudDbSlotScope) => unknown;
+}>();
+
+// 内置元素的方法只能通过 ref 取得。包装组件把它们原样转发，用法与直接用元素一致。
+const inner = ref<UnicloudDbElement>();
+
+defineExpose({
+  dataList: computed(() => inner.value?.dataList),
+  loadData: (options?: UnicloudDbLoadDataOptions) => {
+    inner.value?.loadData(options);
+  },
+  loadMore: () => {
+    inner.value?.loadMore();
+  },
+  add: (value: any, options?: UnicloudDbAddOptions) => {
+    inner.value?.add(value, options);
+  },
+  remove: (id?: any, options?: Record<string, any>) => {
+    inner.value?.remove(id, options);
+  },
+  update: (id: string, value: any, options?: UnicloudDbUpdateOptions) => {
+    inner.value?.update(id, value, options);
+  },
+});
+</script>
+
+<template>
+  <unicloud-db ref="inner" v-bind="props">
+    <template #default="scope">
+      <slot v-bind="scope"></slot>
+    </template>
+  </unicloud-db>
+</template>

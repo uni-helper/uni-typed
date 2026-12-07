@@ -1,0 +1,70 @@
+{
+  "name": "@uni-helper/uni-cloud-x-components",
+  "version": "0.0.0",
+  "description": "带有 TypeScript 类型的 uni-app-x unicloud-db 组件",
+  "keywords": [
+    "uni-app",
+    "uniapp",
+    "uni-app-x",
+    "unicloud",
+    "types",
+    "component"
+  ],
+  "homepage": "https://github.com/uni-helper/uni-typed/tree/main/packages/uni-cloud-x-components",
+  "bugs": {
+    "url": "https://github.com/uni-helper/uni-typed/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-helper/uni-typed.git",
+    "directory": "packages/uni-cloud-x-components"
+  },
+  "funding": "https://github.com/ModyQyW/sponsors",
+  "license": "MIT",
+  "author": {
+    "name": "ModyQyW",
+    "email": "wurui.dev@gmail.com",
+    "url": "https://modyqyw.top"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./components/*": "./src/components/*/index.ts",
+    "./components": "./src/components/index.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "src",
+    "shims-vue.d.ts"
+  ],
+  "scripts": {
+    "build": "exit 0",
+    "build-post": "exit 0",
+    "prepublishOnly": "exit 0",
+    "dev": "exit 0"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "@uni-helper/uni-cloud-x-types": "workspace:*",
+    "typescript": "^5.0.0 || ^6.0.0",
+    "vue": "^3.4.21"
+  },
+  "dependencies": {
+    "@uni-helper/uni-cloud-x-types": "workspace:*"
+  },
+  "engines": {
+    "node": ">=14.18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "module": "./src/index.ts"
+}
