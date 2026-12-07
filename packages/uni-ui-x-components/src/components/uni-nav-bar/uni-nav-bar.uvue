@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniNavBarProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniNavBar",
+});
+
+const props = defineProps<UniNavBarProps>();
+</script>
+
+<template>
+  <uni-nav-bar v-bind="props">
+    <slot></slot>
+  </uni-nav-bar>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniTimeFormatProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniTimeFormat",
+});
+
+const props = defineProps<UniTimeFormatProps>();
+</script>
+
+<template>
+  <uni-time-format v-bind="props">
+    <slot></slot>
+  </uni-time-format>
+</template>

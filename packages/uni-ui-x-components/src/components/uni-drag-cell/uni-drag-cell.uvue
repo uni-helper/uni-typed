@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniDragCellProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniDragCell",
+});
+
+const props = defineProps<UniDragCellProps>();
+</script>
+
+<template>
+  <uni-drag-cell v-bind="props">
+    <slot></slot>
+  </uni-drag-cell>
+</template>

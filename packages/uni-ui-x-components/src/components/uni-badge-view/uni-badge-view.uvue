@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniBadgeViewProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniBadgeView",
+});
+
+const props = defineProps<UniBadgeViewProps>();
+</script>
+
+<template>
+  <uni-badge-view v-bind="props">
+    <slot></slot>
+  </uni-badge-view>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniExpandableTextProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniExpandableText",
+});
+
+const props = defineProps<UniExpandableTextProps>();
+</script>
+
+<template>
+  <uni-expandable-text v-bind="props">
+    <slot></slot>
+  </uni-expandable-text>
+</template>

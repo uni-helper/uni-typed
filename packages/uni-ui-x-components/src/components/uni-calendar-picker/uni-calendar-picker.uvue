@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniCalendarPickerProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniCalendarPicker",
+});
+
+const props = defineProps<UniCalendarPickerProps>();
+</script>
+
+<template>
+  <uni-calendar-picker v-bind="props">
+    <slot></slot>
+  </uni-calendar-picker>
+</template>

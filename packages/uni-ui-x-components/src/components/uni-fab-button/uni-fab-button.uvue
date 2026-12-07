@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniFabButtonProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniFabButton",
+});
+
+const props = defineProps<UniFabButtonProps>();
+</script>
+
+<template>
+  <uni-fab-button v-bind="props">
+    <slot></slot>
+  </uni-fab-button>
+</template>

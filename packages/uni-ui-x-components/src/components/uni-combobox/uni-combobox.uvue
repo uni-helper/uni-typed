@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniComboboxProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniCombobox",
+});
+
+const props = defineProps<UniComboboxProps>();
+</script>
+
+<template>
+  <uni-combobox v-bind="props">
+    <slot></slot>
+  </uni-combobox>
+</template>

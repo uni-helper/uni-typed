@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniCollapseProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniCollapse",
+});
+
+const props = defineProps<UniCollapseProps>();
+</script>
+
+<template>
+  <uni-collapse v-bind="props">
+    <slot></slot>
+  </uni-collapse>
+</template>

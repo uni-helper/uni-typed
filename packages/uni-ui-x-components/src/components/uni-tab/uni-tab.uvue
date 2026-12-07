@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniTabProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniTab",
+});
+
+const props = defineProps<UniTabProps>();
+</script>
+
+<template>
+  <uni-tab v-bind="props">
+    <slot></slot>
+  </uni-tab>
+</template>

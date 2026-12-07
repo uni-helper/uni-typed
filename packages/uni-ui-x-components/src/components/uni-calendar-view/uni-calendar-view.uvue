@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniCalendarViewProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniCalendarView",
+});
+
+const props = defineProps<UniCalendarViewProps>();
+</script>
+
+<template>
+  <uni-calendar-view v-bind="props">
+    <slot></slot>
+  </uni-calendar-view>
+</template>

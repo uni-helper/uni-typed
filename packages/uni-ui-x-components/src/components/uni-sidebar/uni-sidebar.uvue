@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniSidebarProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniSidebar",
+});
+
+const props = defineProps<UniSidebarProps>();
+</script>
+
+<template>
+  <uni-sidebar v-bind="props">
+    <slot></slot>
+  </uni-sidebar>
+</template>

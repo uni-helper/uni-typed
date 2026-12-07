@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniBackarrowCircleProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniBackarrowCircle",
+});
+
+const props = defineProps<UniBackarrowCircleProps>();
+</script>
+
+<template>
+  <uni-backarrow-circle v-bind="props">
+    <slot></slot>
+  </uni-backarrow-circle>
+</template>

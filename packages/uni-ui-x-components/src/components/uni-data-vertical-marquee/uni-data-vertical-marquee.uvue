@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniDataVerticalMarqueeProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniDataVerticalMarquee",
+});
+
+const props = defineProps<UniDataVerticalMarqueeProps>();
+</script>
+
+<template>
+  <uni-data-vertical-marquee v-bind="props">
+    <slot></slot>
+  </uni-data-vertical-marquee>
+</template>

@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniTabMidbuttonProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniTabMidbutton",
+});
+
+const props = defineProps<UniTabMidbuttonProps>();
+</script>
+
+<template>
+  <uni-tab-midbutton v-bind="props">
+    <slot></slot>
+  </uni-tab-midbutton>
+</template>

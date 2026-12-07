@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniRefreshBoxProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniRefreshBox",
+});
+
+const props = defineProps<UniRefreshBoxProps>();
+</script>
+
+<template>
+  <uni-refresh-box v-bind="props">
+    <slot></slot>
+  </uni-refresh-box>
+</template>

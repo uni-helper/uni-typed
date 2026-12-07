@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import type { UniDataPickerViewProps } from "@uni-helper/uni-ui-x-types";
+
+defineOptions({
+  name: "UniDataPickerView",
+});
+
+const props = defineProps<UniDataPickerViewProps>();
+</script>
+
+<template>
+  <uni-data-picker-view v-bind="props">
+    <slot></slot>
+  </uni-data-picker-view>
+</template>
