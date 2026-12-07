@@ -1,0 +1,54 @@
+{
+  "name": "@uni-helper/uni-ui-x-types",
+  "version": "0.0.0",
+  "description": "为 uni-ui-x 组件提供 TypeScript 类型",
+  "keywords": [
+    "uni-app",
+    "uniapp",
+    "uni-app-x",
+    "uni-ui-x",
+    "types",
+    "type"
+  ],
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts"
+      },
+      "require": {
+        "types": "./dist/index.d.cts"
+      }
+    }
+  },
+  "main": "dist/index.d.mts",
+  "types": "dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "build-post": "exit 0",
+    "prepublishOnly": "pnpm build",
+    "dev": "tsdown --watch"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "@uni-helper/uni-app-x-types": "workspace:*",
+    "typescript": "^5.0.0 || ^6.0.0",
+    "vue": "^3.4.21"
+  },
+  "engines": {
+    "node": ">=14.18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@uni-helper/uni-app-x-types": "workspace:*"
+  }
+}
