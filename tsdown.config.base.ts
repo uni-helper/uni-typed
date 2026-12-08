@@ -22,7 +22,7 @@ export const typesConfig = (entry = ["./src/index.ts"]) =>
 export const componentsConfig = ({ vue = false } = {}) =>
   defineConfig({
     entry: ["./src/**/*.ts"],
-    dts: vue ? { vue: true } : true,
+    dts: vue ? { tsc: { vue: true } } : true,
     format: ["esm", "cjs"],
     platform: "neutral",
     plugins: vue ? [Vue({ isProduction: false })] : [],
