@@ -42,7 +42,7 @@
     "play:h5": "pnpm build && concurrently -k -n packages,playground \"pnpm --filter=./packages/* --parallel run dev\" \"pnpm -C playground run dev:h5\"",
     "play:mp-weixin": "pnpm build && concurrently -k -n packages,playground \"pnpm --filter=./packages/* --parallel run dev\" \"pnpm -C playground run dev:mp-weixin\"",
     "release": "lerna version",
-    "test": "vitest run --typecheck --exclude 'packages/uni*-x-*/**' && vitest run --typecheck --typecheck.tsconfig tsconfig.x.json --typecheck.include 'packages/uni*-x-*/test/**/*.test-d.ts'",
+    "test": "vitest run --typecheck --exclude \"packages/uni*-x-*/**\" && vitest run --typecheck --typecheck.tsconfig tsconfig.x.json --typecheck.include \"packages/uni*-x-*/test/**/*.test-d.ts\"",
     "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p tsconfig.x.json"
   },
   "devDependencies": {
