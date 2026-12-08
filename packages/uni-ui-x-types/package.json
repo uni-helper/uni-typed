@@ -10,6 +10,15 @@
     "types",
     "type"
   ],
+  "homepage": "https://github.com/uni-helper/uni-typed/tree/main/packages/uni-ui-x-types",
+  "bugs": {
+    "url": "https://github.com/uni-helper/uni-typed/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-helper/uni-typed.git",
+    "directory": "packages/uni-ui-x-types"
+  },
   "sideEffects": false,
   "type": "module",
   "exports": {

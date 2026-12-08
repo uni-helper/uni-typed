@@ -9,6 +9,15 @@
     "types",
     "component"
   ],
+  "homepage": "https://github.com/uni-helper/uni-typed/tree/main/packages/uni-app-x-components",
+  "bugs": {
+    "url": "https://github.com/uni-helper/uni-typed/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uni-helper/uni-typed.git",
+    "directory": "packages/uni-app-x-components"
+  },
   "sideEffects": false,
   "type": "module",
   "exports": {
