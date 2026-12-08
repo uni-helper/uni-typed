@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ChannelLiveProps>();
+
+defineExpose(props);
 </script>
 
 <template>

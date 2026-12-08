@@ -34,6 +34,13 @@
     "types": ["node"],
     "allowImportingTsExtensions": true
   },
-  "include": ["packages/uni*-x-*/**/*.ts", "packages/uni*-x-*/**/*.d.ts"],
-  "exclude": ["**/node_modules/**", "**/dist/**"]
+  "include": [
+    "packages/uni*-x-*/**/*.ts",
+    "packages/uni*-x-*/**/*.d.ts",
+    "packages/uni*-x-*/**/*.uvue"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**"],
+  "vueCompilerOptions": {
+    "extensions": [".vue", ".uvue"]
+  }
 }

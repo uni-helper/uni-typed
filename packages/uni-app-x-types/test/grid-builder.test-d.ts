@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("GridBuilder", () => {
   expectTypeOf<GridBuilderProps>().toBeObject();
   expectTypeOf<GridBuilderProps>().toEqualTypeOf<UniHelper.GridBuilderProps>();
+  expectTypeOf<GridBuilderProps["padding"]>().toEqualTypeOf<
+    number[] | undefined
+  >();
 
   expectTypeOf<GridBuilder>().not.toBeAny();
   expectTypeOf<GridBuilder>().toEqualTypeOf<UniHelper.GridBuilder>();

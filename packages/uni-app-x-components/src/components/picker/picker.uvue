@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<PickerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

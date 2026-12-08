@@ -24,7 +24,7 @@ defineSlots<{
 // 内置元素的方法只能通过 ref 取得。包装组件把它们原样转发，用法与直接用元素一致。
 const inner = ref<UnicloudDbElement>();
 
-defineExpose({
+const instance = {
   dataList: computed(() => inner.value?.dataList),
   loadData: (options?: UnicloudDbLoadDataOptions) => {
     inner.value?.loadData(options);
@@ -41,7 +41,18 @@ defineExpose({
   update: (id: string, value: any, options?: UnicloudDbUpdateOptions) => {
     inner.value?.update(id, value, options);
   },
-});
+};
+
+// 实例类型还包含 props。先查元素方法，再查 props。
+defineExpose(
+  new Proxy(instance, {
+    get: (target, key) =>
+      key in target
+        ? target[key as keyof typeof instance]
+        : props[key as keyof typeof props],
+    has: (target, key) => key in target || key in props,
+  }),
+);
 </script>
 
 <template>

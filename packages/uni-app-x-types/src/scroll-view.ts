@@ -148,6 +148,34 @@ type _ScrollViewProps = CommonProps &
      */
     fastDeceleration: boolean;
     /**
+     * Android 平台是否允许拖动滚动条。
+     *
+     * 默认为 false
+     */
+    androidScrollbarDraggable: boolean;
+    /**
+     * Android 平台下拉刷新控件的前景色。
+     */
+    androidRefresherColor: string;
+    /**
+     * 是否允许横向滚动。已废弃，请改用 direction。
+     *
+     * 默认为 false
+     */
+    scrollX: boolean;
+    /**
+     * 是否允许纵向滚动。已废弃，请改用 direction。
+     *
+     * 默认为 true
+     */
+    scrollY: boolean;
+    /**
+     * 是否开启回弹效果。已废弃，请改用 bounces。
+     *
+     * 默认为 true
+     */
+    rebound: boolean;
+    /**
      * 下拉刷新控件被下拉
      */
     onRefresherpulling?: (event: UniRefresherEvent) => void;

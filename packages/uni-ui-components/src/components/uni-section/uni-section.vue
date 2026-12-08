@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniSectionProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

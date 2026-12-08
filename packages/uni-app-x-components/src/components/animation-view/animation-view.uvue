@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<AnimationViewProps>();
+
+defineExpose(props);
 </script>
 
 <template>

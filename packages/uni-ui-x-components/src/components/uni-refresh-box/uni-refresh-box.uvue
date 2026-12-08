@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniRefreshBoxProps>();
+
+defineExpose(props);
 </script>
 
 <template>

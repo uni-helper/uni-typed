@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniTimeFormatProps>();
+
+defineExpose(props);
 </script>
 
 <template>

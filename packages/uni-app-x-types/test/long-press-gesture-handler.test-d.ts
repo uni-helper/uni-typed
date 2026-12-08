@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("LongPressGestureHandler", () => {
   expectTypeOf<LongPressGestureHandlerProps>().toBeObject();
   expectTypeOf<LongPressGestureHandlerProps>().toEqualTypeOf<UniHelper.LongPressGestureHandlerProps>();
+  expectTypeOf<LongPressGestureHandlerProps["tag"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<LongPressGestureHandler>().not.toBeAny();
   expectTypeOf<LongPressGestureHandler>().toEqualTypeOf<UniHelper.LongPressGestureHandler>();

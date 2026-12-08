@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniNumberBoxProps>();
+
+defineExpose(props);
 </script>
 
 <template>

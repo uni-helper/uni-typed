@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("CustomTabBar", () => {
   expectTypeOf<CustomTabBarProps>().toBeObject();
   expectTypeOf<CustomTabBarProps>().toEqualTypeOf<UniHelper.CustomTabBarProps>();
+  expectTypeOf<CustomTabBarProps["direction"]>().toEqualTypeOf<
+    "horizontal" | "vertical" | undefined
+  >();
 
   expectTypeOf<CustomTabBar>().not.toBeAny();
   expectTypeOf<CustomTabBar>().toEqualTypeOf<UniHelper.CustomTabBar>();

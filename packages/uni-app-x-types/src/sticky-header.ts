@@ -18,7 +18,11 @@ type _StickyHeaderProps = CommonProps &
      *
      * 默认为 \[0,0,0,0\]
      */
-    padding: any;
+    padding: number[];
+    /**
+     * 吸顶时与顶部的距离，单位 px。
+     */
+    offsetTop: number;
   }>;
 
 type _StickyHeader = DefineComponent<_StickyHeaderProps>;

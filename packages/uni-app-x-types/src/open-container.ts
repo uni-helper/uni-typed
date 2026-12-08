@@ -9,7 +9,49 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _OpenContainerProps = CommonProps;
+type _OpenContainerProps = CommonProps &
+  Partial<{
+    /**
+     * 初始容器背景色。
+     */
+    closedColor: string;
+    /**
+     * 初始容器影深大小。
+     */
+    closedElevation: number;
+    /**
+     * 初始容器圆角大小。
+     */
+    closedBorderRadius: number;
+    /**
+     * fadeThrough 模式下的过渡背景色。
+     */
+    middleColor: string;
+    /**
+     * 打开状态下容器背景色。
+     */
+    openColor: string;
+    /**
+     * 打开状态下容器影深大小。
+     */
+    openElevation: number;
+    /**
+     * 打开状态下容器圆角大小。
+     */
+    openBorderRadius: number;
+    /**
+     * 动画时长。
+     */
+    transitionDuration: number;
+    /**
+     * 动画类型。
+     *
+     * fade 将传入元素淡入传出元素之上。
+     *
+     * fadeThrough 首先淡出传出元素，并在传出元素完全淡出后开始淡入传入元素。
+     */
+    transitionType: "fade" | "fadeThrough";
+  }>;
 
 type _OpenContainer = DefineComponent<_OpenContainerProps>;
 

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<NestedScrollBodyProps>();
+
+defineExpose(props);
 </script>
 
 <template>

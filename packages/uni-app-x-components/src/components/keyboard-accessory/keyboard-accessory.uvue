@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<KeyboardAccessoryProps>();
+
+defineExpose(props);
 </script>
 
 <template>

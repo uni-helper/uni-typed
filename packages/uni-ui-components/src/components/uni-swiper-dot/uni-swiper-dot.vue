@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniSwiperDotProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

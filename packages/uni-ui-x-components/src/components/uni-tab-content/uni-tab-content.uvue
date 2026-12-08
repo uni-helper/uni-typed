@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniTabContentProps>();
+
+defineExpose(props);
 </script>
 
 <template>

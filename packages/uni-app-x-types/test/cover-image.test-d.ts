@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("CoverImage", () => {
   expectTypeOf<CoverImageProps>().toBeObject();
   expectTypeOf<CoverImageProps>().toEqualTypeOf<UniHelper.CoverImageProps>();
+  expectTypeOf<CoverImageProps["src"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<CoverImage>().not.toBeAny();
   expectTypeOf<CoverImage>().toEqualTypeOf<UniHelper.CoverImage>();

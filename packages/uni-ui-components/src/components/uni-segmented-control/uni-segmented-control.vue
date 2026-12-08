@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniSegmentedControlProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

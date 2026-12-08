@@ -2,7 +2,7 @@
 
 ## 介绍
 
-这个包是 `@uni-helper/uni-typed` 项目的一部分，为 uni-app-x 组件提供 TypeScript 类型。
+这个包是 `@uni-helper/uni-typed` 项目的一部分，为 uni-app-x 组件提供 TypeScript 类型。每个组件的 props 与官方文档的「属性」表一致。
 
 ## 适用范围
 

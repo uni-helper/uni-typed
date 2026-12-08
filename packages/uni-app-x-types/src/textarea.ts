@@ -63,7 +63,7 @@ type _TextareaProps = CommonProps &
      *
      * 默认为 -1
      */
-    maxlength: number;
+    maxlength: string | number;
     /**
      * 自动获取焦点，与focus属性对比，此属性只会首次生效。
      *
@@ -158,6 +158,16 @@ type _TextareaProps = CommonProps &
      * 是否显示键盘上方带有”完成“按钮那一栏
      */
     showConfirmBar: boolean;
+    /**
+     * 是否去掉 iOS 下的默认内边距。
+     *
+     * 默认为 false
+     */
+    disableDefaultPadding: boolean;
+    /**
+     * 原生文本选区的背景色样式类。
+     */
+    selectionClass: string;
     /**
      * 点击完成时， 触发 confirm 事件，event.detail = {value: value}
      */

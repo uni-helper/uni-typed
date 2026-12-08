@@ -9,7 +9,17 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _AdCustomProps = CommonProps;
+type _AdCustomProps = CommonProps &
+  Partial<{
+    /**
+     * 广告单元id，可在 小程序管理后台 的流量主模块新建。
+     */
+    unitId: string;
+    /**
+     * 广告自动刷新的间隔时间，单位为秒，参数值必须大于等于30（该参数不传入时 模板 广告不会自动刷新）。
+     */
+    adIntervals: number;
+  }>;
 
 type _AdCustom = DefineComponent<_AdCustomProps>;
 

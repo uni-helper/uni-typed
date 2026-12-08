@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniPopupMessageProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

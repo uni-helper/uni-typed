@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("CheckboxGroup", () => {
   expectTypeOf<CheckboxGroupProps>().toBeObject();
   expectTypeOf<CheckboxGroupProps>().toEqualTypeOf<UniHelper.CheckboxGroupProps>();
+  expectTypeOf<CheckboxGroupProps["name"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<CheckboxGroup>().not.toBeAny();
   expectTypeOf<CheckboxGroup>().toEqualTypeOf<UniHelper.CheckboxGroup>();

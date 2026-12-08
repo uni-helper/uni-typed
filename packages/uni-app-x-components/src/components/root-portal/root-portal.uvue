@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<RootPortalProps>();
+
+defineExpose(props);
 </script>
 
 <template>

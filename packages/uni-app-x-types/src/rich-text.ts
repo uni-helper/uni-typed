@@ -19,21 +19,23 @@ type _RichTextProps = CommonProps &
      */
     nodes: any;
     /**
-     * 文本是否可选
+     * 文本是否可选。已废弃，请改用 userSelect。
      *
      * 默认为 false
      */
     selectable: boolean;
+    /**
+     * 文本是否可选。该属性会使节点显示为 block。
+     *
+     * 默认为 false
+     */
+    userSelect: boolean;
     /**
      * 渲染模式
      *
      * 默认为 "web"
      */
     mode: "web" | "native";
-    /**
-     * *(string)*显示连续空格
-     */
-    space: "ensp" | "emsp" | "nbsp";
     /**
      * 选择区域高亮手柄颜色
      *

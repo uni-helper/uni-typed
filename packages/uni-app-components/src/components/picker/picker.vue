@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<PickerProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

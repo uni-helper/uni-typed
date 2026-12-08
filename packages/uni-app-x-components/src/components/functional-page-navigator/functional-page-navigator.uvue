@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<FunctionalPageNavigatorProps>();
+
+defineExpose(props);
 </script>
 
 <template>

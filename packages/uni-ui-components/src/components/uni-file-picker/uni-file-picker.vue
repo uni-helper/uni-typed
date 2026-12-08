@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniFilePickerProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

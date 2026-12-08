@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ScaleGestureHandlerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

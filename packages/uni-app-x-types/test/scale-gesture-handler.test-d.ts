@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("ScaleGestureHandler", () => {
   expectTypeOf<ScaleGestureHandlerProps>().toBeObject();
   expectTypeOf<ScaleGestureHandlerProps>().toEqualTypeOf<UniHelper.ScaleGestureHandlerProps>();
+  expectTypeOf<ScaleGestureHandlerProps["tag"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<ScaleGestureHandler>().not.toBeAny();
   expectTypeOf<ScaleGestureHandler>().toEqualTypeOf<UniHelper.ScaleGestureHandler>();

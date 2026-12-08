@@ -63,6 +63,10 @@ type _SwitchProps = CommonProps &
      */
     switchActiveClass: string;
     /**
+     * switch 的颜色，同 css 的 color。
+     */
+    color: string;
+    /**
      * checked 改变时触发 change 事件，event.detail={ value:checked}
      */
     onChange?: (event: UniSwitchChangeEvent) => void;

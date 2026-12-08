@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("RootPortal", () => {
   expectTypeOf<RootPortalProps>().toBeObject();
   expectTypeOf<RootPortalProps>().toEqualTypeOf<UniHelper.RootPortalProps>();
+  expectTypeOf<RootPortalProps["enable"]>().toEqualTypeOf<
+    boolean | undefined
+  >();
 
   expectTypeOf<RootPortal>().not.toBeAny();
   expectTypeOf<RootPortal>().toEqualTypeOf<UniHelper.RootPortal>();

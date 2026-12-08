@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ForcePressGestureHandlerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

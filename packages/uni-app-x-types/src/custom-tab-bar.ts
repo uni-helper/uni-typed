@@ -11,7 +11,25 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _CustomTabBarProps = CommonProps;
+type _CustomTabBarProps = CommonProps &
+  Partial<{
+    /**
+     * 选项的排列方向。
+     *
+     * horizontal 选项的排列方向水平。
+     *
+     * vertical 选项的排列方向垂直。
+     */
+    direction: "horizontal" | "vertical";
+    /**
+     * 是否显示icon。
+     */
+    showIcon: boolean;
+    /**
+     * 选中的tabBar选项索引值。
+     */
+    selected: number;
+  }>;
 
 type _CustomTabBar = DefineComponent<_CustomTabBarProps>;
 

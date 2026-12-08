@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniListChatProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

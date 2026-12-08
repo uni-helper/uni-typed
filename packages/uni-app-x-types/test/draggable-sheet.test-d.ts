@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("DraggableSheet", () => {
   expectTypeOf<DraggableSheetProps>().toBeObject();
   expectTypeOf<DraggableSheetProps>().toEqualTypeOf<UniHelper.DraggableSheetProps>();
+  expectTypeOf<DraggableSheetProps["initialChildSize"]>().toEqualTypeOf<
+    number | undefined
+  >();
 
   expectTypeOf<DraggableSheet>().not.toBeAny();
   expectTypeOf<DraggableSheet>().toEqualTypeOf<UniHelper.DraggableSheet>();

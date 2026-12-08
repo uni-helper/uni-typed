@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniFabProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

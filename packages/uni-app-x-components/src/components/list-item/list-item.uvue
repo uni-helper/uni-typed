@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ListItemProps>();
+
+defineExpose(props);
 </script>
 
 <template>

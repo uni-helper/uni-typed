@@ -75,6 +75,10 @@ type _ProgressProps = CommonProps &
      */
     activeMode: "backwards" | "forwards";
     /**
+     * 进度条颜色。已废弃，请改用 activeColor。
+     */
+    color: string;
+    /**
      * 动画完成事件
      */
     onActiveend?: (event: UniProgressActiveendEvent) => void;

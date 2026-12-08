@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ImageProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

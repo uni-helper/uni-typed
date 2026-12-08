@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("PageMeta", () => {
   expectTypeOf<PageMetaProps>().toBeObject();
   expectTypeOf<PageMetaProps>().toEqualTypeOf<UniHelper.PageMetaProps>();
+  expectTypeOf<PageMetaProps["backgroundTextStyle"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<PageMeta>().not.toBeAny();
   expectTypeOf<PageMeta>().toEqualTypeOf<UniHelper.PageMeta>();

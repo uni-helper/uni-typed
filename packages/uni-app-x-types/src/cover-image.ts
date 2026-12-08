@@ -11,7 +11,21 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _CoverImageProps = CommonProps;
+type _CoverImageProps = CommonProps &
+  Partial<{
+    /**
+     * 图标路径，支持临时路径、网络地址（1.6.0起支持）。暂不支持base64格式。
+     */
+    src: string;
+    /**
+     * 格式固定为 https://servicewechat.com/{appid}/{version}/page-frame.html ，其中 {appid} 为小程序的 appid，{version} 为小程序的版本号，版本号为 0 表示为开发版、体验版以及审核版本，版本号为 devtools 表示为开发者工具，其余为正式版本。
+     *
+     * origin 发送完整的referrer。
+     *
+     * no-referrer 不发送。
+     */
+    referrerPolicy: "origin" | "no-referrer";
+  }>;
 
 type _CoverImage = DefineComponent<_CoverImageProps>;
 

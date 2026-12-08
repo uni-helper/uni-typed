@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("PickerView", () => {
   expectTypeOf<PickerViewProps>().toBeObject();
   expectTypeOf<PickerViewProps>().toEqualTypeOf<UniHelper.PickerViewProps>();
+  expectTypeOf<PickerViewProps["name"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<PickerView>().not.toBeAny();
   expectTypeOf<PickerView>().toEqualTypeOf<UniHelper.PickerView>();

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<CoverViewProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

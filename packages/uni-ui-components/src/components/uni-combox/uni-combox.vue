@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniComboxProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

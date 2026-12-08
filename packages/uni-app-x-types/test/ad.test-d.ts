@@ -5,6 +5,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("Ad", () => {
   expectTypeOf<AdProps>().toBeObject();
   expectTypeOf<AdProps>().toEqualTypeOf<UniHelper.AdProps>();
+  expectTypeOf<AdProps["adpid"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<Ad>().not.toBeAny();
   expectTypeOf<Ad>().toEqualTypeOf<UniHelper.Ad>();

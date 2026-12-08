@@ -43,7 +43,7 @@ type _WebViewProps = CommonProps &
      *
      * 默认为 {"progress":{"color":"#00FF00"}}
      */
-    webviewStyles: "progress";
+    webviewStyles: Record<string, any>;
     /**
      * 设置是否显示横向滚动条
      *
@@ -80,6 +80,16 @@ type _WebViewProps = CommonProps &
      * 默认为 false
      */
     iosAllowsInlineMediaPlayback: boolean;
+    /**
+     * webview 的背景颜色。
+     */
+    color: string;
+    /**
+     * 是否隐藏 iOS 网页输入时键盘上方的表单辅助栏。
+     *
+     * 默认为 false
+     */
+    iosHideInputAccessoryView: boolean;
     /**
      *
      * 默认为 true

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<VideoProps>();
+
+defineExpose(props);
 </script>
 
 <template>

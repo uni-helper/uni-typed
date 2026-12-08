@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<OpenContainerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

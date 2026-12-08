@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<RadioGroupProps>();
+
+defineExpose(props);
 </script>
 
 <template>

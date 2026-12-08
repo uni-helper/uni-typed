@@ -11,7 +11,13 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _RadioGroupProps = CommonProps;
+type _RadioGroupProps = CommonProps &
+  Partial<{
+    /**
+     * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交。
+     */
+    name: string;
+  }>;
 
 type _RadioGroup = DefineComponent<_RadioGroupProps>;
 

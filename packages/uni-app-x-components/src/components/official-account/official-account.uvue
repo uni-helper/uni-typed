@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<OfficialAccountProps>();
+
+defineExpose(props);
 </script>
 
 <template>

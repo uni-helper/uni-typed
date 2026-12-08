@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<CustomTabBarProps>();
+
+defineExpose(props);
 </script>
 
 <template>

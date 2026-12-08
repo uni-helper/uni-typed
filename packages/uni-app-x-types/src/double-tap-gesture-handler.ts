@@ -9,7 +9,21 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _DoubleTapGestureHandlerProps = CommonProps;
+type _DoubleTapGestureHandlerProps = CommonProps &
+  Partial<{
+    /**
+     * 声明手势协商时的组件标识。
+     */
+    tag: string;
+    /**
+     * 声明可同时触发的手势节点。
+     */
+    simultaneousHandlers: string[];
+    /**
+     * 代理的原生节点类型。
+     */
+    nativeView: string;
+  }>;
 
 type _DoubleTapGestureHandler = DefineComponent<_DoubleTapGestureHandlerProps>;
 

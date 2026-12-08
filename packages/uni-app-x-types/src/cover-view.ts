@@ -11,7 +11,13 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _CoverViewProps = CommonProps;
+type _CoverViewProps = CommonProps &
+  Partial<{
+    /**
+     * (number/string) 设置顶部滚动偏移量，仅在设置了 overflow-y: scroll 成为滚动元素后生效。
+     */
+    scrollTop: number | string;
+  }>;
 
 type _CoverView = DefineComponent<_CoverViewProps>;
 

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<NavigatorProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

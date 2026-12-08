@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniDataPickerviewProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

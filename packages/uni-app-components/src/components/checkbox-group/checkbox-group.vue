@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<CheckboxGroupProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

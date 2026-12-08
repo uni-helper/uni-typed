@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<PageMetaProps>();
+
+defineExpose(props);
 </script>
 
 <template>

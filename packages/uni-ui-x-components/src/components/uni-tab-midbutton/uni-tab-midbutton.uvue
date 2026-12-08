@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniTabMidbuttonProps>();
+
+defineExpose(props);
 </script>
 
 <template>

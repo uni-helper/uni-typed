@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<SpanProps>();
+
+defineExpose(props);
 </script>
 
 <template>

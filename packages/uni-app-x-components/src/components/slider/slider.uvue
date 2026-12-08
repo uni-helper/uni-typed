@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<SliderProps>();
+
+defineExpose(props);
 </script>
 
 <template>

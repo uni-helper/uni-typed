@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<DoubleTapGestureHandlerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

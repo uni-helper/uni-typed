@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<AdCustomProps>();
+
+defineExpose(props);
 </script>
 
 <template>

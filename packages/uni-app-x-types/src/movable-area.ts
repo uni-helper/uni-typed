@@ -11,7 +11,15 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _MovableAreaProps = CommonProps;
+type _MovableAreaProps = CommonProps &
+  Partial<{
+    /**
+     * 当里面的movable-view设置为支持双指缩放时，设置此值可将缩放手势生效区域修改为整个movable-area。
+     *
+     * 默认为 false。
+     */
+    scaleArea: boolean;
+  }>;
 
 type _MovableArea = DefineComponent<_MovableAreaProps>;
 

@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("OpenContainer", () => {
   expectTypeOf<OpenContainerProps>().toBeObject();
   expectTypeOf<OpenContainerProps>().toEqualTypeOf<UniHelper.OpenContainerProps>();
+  expectTypeOf<OpenContainerProps["closedColor"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<OpenContainer>().not.toBeAny();
   expectTypeOf<OpenContainer>().toEqualTypeOf<UniHelper.OpenContainer>();

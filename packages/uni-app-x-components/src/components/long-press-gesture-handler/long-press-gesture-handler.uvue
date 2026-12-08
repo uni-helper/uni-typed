@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<LongPressGestureHandlerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

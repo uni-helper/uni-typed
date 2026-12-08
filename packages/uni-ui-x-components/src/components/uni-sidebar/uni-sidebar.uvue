@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniSidebarProps>();
+
+defineExpose(props);
 </script>
 
 <template>

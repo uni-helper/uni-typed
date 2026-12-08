@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<AudioProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

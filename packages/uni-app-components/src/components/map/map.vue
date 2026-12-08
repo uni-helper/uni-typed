@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<MapProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

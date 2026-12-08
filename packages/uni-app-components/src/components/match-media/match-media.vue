@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<MatchMediaProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

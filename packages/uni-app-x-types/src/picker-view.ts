@@ -11,7 +11,41 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _PickerViewProps = CommonProps;
+type _PickerViewProps = CommonProps &
+  Partial<{
+    /**
+     * 表单的控件名称，作为键值对的一部分与表单(form组件)一同提交。
+     */
+    name: string;
+    /**
+     * 表单的控件值，作为键值对的一部分与表单(form组件)一同提交。
+     */
+    value: number[];
+    /**
+     * 指示器样式。
+     */
+    indicatorStyle: string;
+    /**
+     * 指示器类。
+     */
+    indicatorClass: string;
+    /**
+     * 设置蒙层的样式。
+     */
+    maskStyle: string;
+    /**
+     * 遮罩顶部类。
+     */
+    maskTopStyle: string;
+    /**
+     * 遮罩底部类。
+     */
+    maskBottomStyle: string;
+    /**
+     * 遮罩类。
+     */
+    maskClass: string;
+  }>;
 
 type _PickerView = DefineComponent<_PickerViewProps>;
 

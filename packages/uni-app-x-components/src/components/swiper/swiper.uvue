@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<SwiperProps>();
+
+defineExpose(props);
 </script>
 
 <template>

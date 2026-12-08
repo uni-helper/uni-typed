@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<HorizontalDragGestureHandlerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

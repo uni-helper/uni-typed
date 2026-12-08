@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniCollapseItemProps>();
+
+defineExpose(props);
 </script>
 
 <template>

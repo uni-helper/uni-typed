@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniGoodsNavProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

@@ -71,6 +71,14 @@ type _CheckboxProps = CommonProps &
      * 复选框选中的类名
      */
     checkboxActiveClass: string;
+    /**
+     * checkbox 的颜色，同 css 的 color。
+     */
+    color: string;
+    /**
+     * checkbox 图标的颜色。优先级高于 color。
+     */
+    iconColor: string;
   }>;
 
 type _Checkbox = DefineComponent<_CheckboxProps>;

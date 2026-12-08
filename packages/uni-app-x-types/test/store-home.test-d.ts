@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("StoreHome", () => {
   expectTypeOf<StoreHomeProps>().toBeObject();
   expectTypeOf<StoreHomeProps>().toEqualTypeOf<UniHelper.StoreHomeProps>();
+  expectTypeOf<StoreHomeProps["appid"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<StoreHome>().not.toBeAny();
   expectTypeOf<StoreHome>().toEqualTypeOf<UniHelper.StoreHome>();

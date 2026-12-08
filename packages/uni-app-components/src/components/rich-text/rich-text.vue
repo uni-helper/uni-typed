@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<RichTextProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

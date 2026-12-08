@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<AdRewardedVideoProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

@@ -84,7 +84,7 @@ type _InputProps = CommonProps &
      *
      * 默认为 -1
      */
-    maxlength: number;
+    maxlength: string | number;
     /**
      * 指定光标与键盘的距离，单位 px 。取 input 距离底部的距离和 cursor-spacing 指定的距离的最小值作为光标与键盘的距离
      *
@@ -144,15 +144,7 @@ type _InputProps = CommonProps &
      *
      * 默认为 true
      */
-    adjustPosition:
-      | "none"
-      | "text"
-      | "decimal"
-      | "numeric"
-      | "tel"
-      | "search"
-      | "email"
-      | "url";
+    adjustPosition: boolean;
     /**
      * 文本区域的语义，根据类型自动填充
      */
@@ -203,6 +195,10 @@ type _InputProps = CommonProps &
      * 强制 input 处于同层状态，默认 focus 时 input 会切到非同层状态 (仅在 iOS 下生效)
      */
     alwaysEmbed: boolean;
+    /**
+     * 原生文本选区的背景色样式类。
+     */
+    selectionClass: string;
     /**
      * 当键盘输入时，触发input事件，event.detail = {value, cursor}，处理函数可以直接 return 一个字符串，将替换输入框的内容。
      */

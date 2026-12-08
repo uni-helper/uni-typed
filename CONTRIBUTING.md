@@ -57,7 +57,7 @@ pnpm typecheck   # vue-tsc 类型检查
 pnpm check       # biome 只读检查
 ```
 
-`pnpm test` 是唯一校验类型定义的关口。每个组件类型文件在 `test/` 下有同名用例，断言导出的类型与 `UniHelper.*` 全局镜像一致。每个有自有属性的组件还要固定一个属性的具体类型，否则取值改错也测不出来。CI 跑 build / check / test / typecheck。
+`pnpm test` 校验类型定义。每个组件类型文件在 `test/` 下有同名用例，断言导出的类型与 `UniHelper.*` 全局镜像一致。每个有自有属性的组件还要固定一个属性的具体类型，否则取值改错也测不出来。`pnpm typecheck` 校验源码、组件模板与 `.uvue` 模板。CI 跑 build / check / test / typecheck。
 
 如果 `pnpm check` 报的是你没碰过的文件（`README.md`、各 `CHANGELOG.md`、`pnpm-workspace.yaml`、`playground/src/uni.scss`），那是这些文件早于当前 biome 版本格式化留下的差异，和你的改动无关，可以不管。
 
@@ -80,6 +80,7 @@ pnpm check       # biome 只读检查
    - uni-app 组件：<https://uniapp.dcloud.net.cn/component/>
    - uni-ui 组件：<https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html>，其中默认值再对一遍 `@dcloudio/uni-ui` 源码
    - uniCloud 组件：<https://doc.dcloud.net.cn/uniCloud/unicloud-db.html>
+   - uni-app-x 组件：官方文档仓库的 `docs/.vuepress/utils/utsComJson.json`；属性冲突时以组件源码为准
 7. **不引入已废弃的 API**：官方标注「已废弃」的属性不加，避免增加维护负担。已有属性先留着，删掉是破坏性变更。
 8. **属性顺序**：同一 `Partial<{...}>` 内普通属性在前、事件（`on*`）在后；导出顺序交给 `pnpm fix`。
 

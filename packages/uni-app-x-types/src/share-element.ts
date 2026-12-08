@@ -47,6 +47,18 @@ type _ShareElementProps = CommonProps &
      * 默认为 false
      */
     transitionOnGesture: boolean;
+    /**
+     * 映射标记，页面内唯一。与 shareKey 含义相同。
+     */
+    key: string;
+    /**
+     * 是否进行动画。
+     */
+    transform: boolean;
+    /**
+     * 动画时长，单位毫秒。
+     */
+    duration: number;
   }>;
 
 type _ShareElement = DefineComponent<_ShareElementProps>;

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<VoipRoomProps>();
+
+defineExpose(props);
 </script>
 
 <template>

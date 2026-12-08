@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<InputProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

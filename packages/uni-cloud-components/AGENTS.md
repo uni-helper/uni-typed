@@ -17,3 +17,4 @@
 - tsdown 用 `unplugin-vue/rolldown` 编译 .vue，`dts: { vue: true }`，`platform: "neutral"`。
 - 依赖并 peer `@uni-helper/uni-cloud-types`（workspace）。
 - 本包没有测试；行为靠 playground 联调验证。
+- 包装组件用 `defineExpose` 暴露实例。`unicloud-db` 用 Proxy 转发 props 与元素方法。实例类型来自类型包。

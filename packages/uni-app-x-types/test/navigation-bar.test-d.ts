@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("NavigationBar", () => {
   expectTypeOf<NavigationBarProps>().toBeObject();
   expectTypeOf<NavigationBarProps>().toEqualTypeOf<UniHelper.NavigationBarProps>();
+  expectTypeOf<NavigationBarProps["title"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<NavigationBar>().not.toBeAny();
   expectTypeOf<NavigationBar>().toEqualTypeOf<UniHelper.NavigationBar>();

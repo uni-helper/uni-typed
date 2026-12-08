@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<WaterflowProps>();
+
+defineExpose(props);
 </script>
 
 <template>

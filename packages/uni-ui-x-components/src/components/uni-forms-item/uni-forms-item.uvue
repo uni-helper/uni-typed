@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniFormsItemProps>();
+
+defineExpose(props);
 </script>
 
 <template>

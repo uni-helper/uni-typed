@@ -17,7 +17,7 @@
 pnpm dev          # 各包 tsdown --watch 并行，产物写进 dist/
 pnpm build        # rimraf 清空 packages/*/dist 后按拓扑构建，再跑各包 build-post（目前是 exit 0 占位）
 pnpm test         # vitest run --typecheck，跑全部 *.test-d.ts
-pnpm typecheck    # vue-tsc --noEmit
+pnpm typecheck    # vue-tsc --noEmit，两个程序。tsconfig.x.json 同时检查 .uvue
 pnpm check        # biome 只读检查（CI 同款）
 pnpm fix          # biome 写回修复，含 import / 导出排序
 pnpm docs:dev     # 本地文档站
@@ -58,7 +58,7 @@ pnpm release      # lerna-lite version：main 分支按 conventional commits 定
 
 ### 组件封装模式
 
-每个组件一个目录：`<name>.vue`（`<script setup lang="ts">` + `defineOptions({ name })` + `defineProps<XxxProps>()`，模板 `v-bind="props"` + slot，无本地逻辑）+ `index.ts`（默认导出组件，同时命名导出组件与实例类型）。包入口 default export 一个遍历 `Object.keys(components)` 调 `app.component(key, ...)` 的 install 插件，并 `export * from "./components"`。
+每个组件一个目录：`<name>.vue`（`<script setup lang="ts">` + `defineOptions({ name })` + `defineProps<XxxProps>()` + `defineExpose(props)`，模板 `v-bind="props"` + slot，无本地逻辑）+ `index.ts`（默认导出组件，同时命名导出组件与实例类型）。`defineExpose(props)` 让实例可读属性。带方法的组件还要用内部 ref 转发方法，`uni-popup` 与 `unicloud-db` 是例子。包入口 default export 一个遍历 `Object.keys(components)` 调 `app.component(key, ...)` 的 install 插件，并 `export * from "./components"`。
 
 ## 陷阱
 
@@ -68,11 +68,11 @@ pnpm release      # lerna-lite version：main 分支按 conventional commits 定
 - 组件包里的 `components.d.ts`（内容 `export type * from "./dist/components";`）和 `shims-vue.d.ts`（`declare module "*.vue";`）是手写提交的单行文件，没有生成脚本，不要当成 unplugin-vue-components 的产物去重新生成。发 `.uvue` 源码的 x 组件包没有 `dist`，也不建 `components.d.ts`。它们只带 `shims-vue.d.ts`。
 - 发 `.uvue` 源码的包必须在 `files` 里列出 `shims-vue.d.ts`。`src/index.ts` 用它解析 `*.uvue` 导入。漏掉这一项，消费者一装包就报 `TS2307`。
 - playground 经 exports map 解析到 `dist/`。`play:*` 先跑 `pnpm build`，再用 `concurrently -k` 同时启动包监听和 playground。不要串行写 `pnpm dev && ...`：`dev` 是监听，不会退出。直接 `pnpm -C playground dev` 会因 `dist` 缺失而失败。
-- CI（`.github/workflows/ci.yml`）跑 build / check / test / typecheck。Test 是唯一校验类型定义的关口，不要在本地跳过。
+- CI（`.github/workflows/ci.yml`）跑 build / check / test / typecheck。`test` 校验类型定义，`typecheck` 校验源码与 `.uvue` 模板。两边都要跑，不要在本地跳过。
 - 根 tsconfig 的 `paths` 指向 `src`，类型测试通过不代表 tsdown 产物没坏；改构建配置时另外跑一次 `pnpm build`。
 - uni-app-x、uni-ui-x 与 uni-cloud-x 各有类型包和组件包，共 8 个：`uni-app-x-types`、`uni-ui-x-types`、`uni-cloud-x-types`、`uni-app-x-components`、`uni-ui-x-components`、`uni-cloud-x-components`，以及集合包 `uni-x-types` 与 `uni-x-components`。它们只支持蒸汽模式。集合包纳入全部三个来源。
 - 八个 x 包与原来的 8 个包**不能进同一个 TS 程序**：两边都注册 `view`、`uni-rate` 这类全局标签，会报 TS2300/TS2717。根 `tsconfig.json` 排除 x 的包，改用 `tsconfig.x.json`；`pnpm typecheck` 与 `pnpm test` 都跑两遍。
-- x 包的清单不在三个地方重复写。`tsconfig.json` 的 `exclude`、`tsconfig.x.json` 的 `include`、根 `test` 脚本都用 `packages/uni*-x-*/` 模式。新加 x 包自动进入两个程序。
+- x 包的清单不在三个地方重复写。`tsconfig.json` 的 `exclude`、`tsconfig.x.json` 的 `include`、根 `test` 脚本都用 `packages/uni*-x-*/` 模式。新加 x 包自动进入两个程序。`tsconfig.x.json` 的 `include` 含 `*.uvue`，`vueCompilerOptions.extensions` 含 `.vue` 与 `.uvue`；漏掉任一项，vue-tsc 会跳过包装组件模板。
 - x 的组件包只发 `.uvue` 源码，不预编译，`build` 是 `exit 0`。蒸汽模式在编译期消除模板，预编译的 JS render 函数不可用。
 - `CHANGELOG.md` 在 biome 的忽略列表里，因为它是 lerna 生成的，重排后下次发版又会脏。要加新文件到忽略列表时，别顺手把 `docs/index.md` 那条 override 一起删掉。
 

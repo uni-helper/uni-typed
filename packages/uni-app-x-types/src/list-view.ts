@@ -133,8 +133,28 @@ type _ListViewProps = CommonProps &
      * *(Array)*长度为 4 的数组，按 top、right、bottom、left 顺序指定内边距
      */
     padding: any[];
-    nestedScrollChild: string;
-    androidFastScroll: boolean | string;
+    /**
+     * Android 平台下拉刷新控件的前景色。
+     */
+    androidRefresherColor: string;
+    /**
+     * Android 平台是否允许拖动滚动条。
+     *
+     * 默认为 false
+     */
+    androidScrollbarDraggable: boolean | string;
+    /**
+     * 是否启用滚动锚定。
+     *
+     * 默认为 false
+     */
+    scrollAnchoring: boolean | string;
+    /**
+     * 是否在初始化时滚动到底部。
+     *
+     * 默认为 false
+     */
+    initialScrollBottom: boolean | string;
     /**
      * 下拉刷新控件被下拉
      */

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<RadioProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

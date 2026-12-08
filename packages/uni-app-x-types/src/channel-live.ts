@@ -9,7 +9,17 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _ChannelLiveProps = CommonProps;
+type _ChannelLiveProps = CommonProps &
+  Partial<{
+    /**
+     * 视频 feedId。
+     */
+    feedId: string;
+    /**
+     * 视频号 id，以“sph”开头的id，可在视频号助手获取。视频号必须与当前小程序相同主体。
+     */
+    finderUserName: string;
+  }>;
 
 type _ChannelLive = DefineComponent<_ChannelLiveProps>;
 

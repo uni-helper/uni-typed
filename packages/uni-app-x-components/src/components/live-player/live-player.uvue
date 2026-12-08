@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<LivePlayerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

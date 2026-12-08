@@ -187,6 +187,12 @@ type _MapProps = CommonProps &
      */
     setting: Record<string, any>;
     /**
+     * 地图主题。可选值：satellite、normal。
+     *
+     * 默认为 "normal"
+     */
+    theme: string;
+    /**
      * 点击标记点时触发
      */
     onMarkertap?: (event: UniMapMarkerTapEvent) => void;

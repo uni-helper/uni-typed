@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("MatchMedia", () => {
   expectTypeOf<MatchMediaProps>().toBeObject();
   expectTypeOf<MatchMediaProps>().toEqualTypeOf<UniHelper.MatchMediaProps>();
+  expectTypeOf<MatchMediaProps["width"]>().toEqualTypeOf<
+    string | number | undefined
+  >();
 
   expectTypeOf<MatchMedia>().not.toBeAny();
   expectTypeOf<MatchMedia>().toEqualTypeOf<UniHelper.MatchMedia>();

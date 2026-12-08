@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniLinkProps>();
+
+defineExpose(props);
 </script>
 
 <template>

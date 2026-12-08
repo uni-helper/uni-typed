@@ -145,9 +145,11 @@ type _WaterflowProps = CommonProps &
      * 默认为 false
      */
     androidOverscroll: boolean | string;
+    /**
+     * Android 平台下拉刷新控件的前景色。
+     */
+    androidRefresherColor: string;
     scrollLeft: number;
-    nestedScrollChild: string;
-    androidFastScroll: boolean | string;
     /**
      * 下拉刷新控件被下拉
      */

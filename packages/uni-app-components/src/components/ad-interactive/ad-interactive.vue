@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<AdInteractiveProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

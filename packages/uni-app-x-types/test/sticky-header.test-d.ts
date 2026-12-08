@@ -9,7 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("StickyHeader", () => {
   expectTypeOf<StickyHeaderProps>().toBeObject();
   expectTypeOf<StickyHeaderProps>().toEqualTypeOf<UniHelper.StickyHeaderProps>();
-  expectTypeOf<StickyHeaderProps["padding"]>().toEqualTypeOf<any | undefined>();
+  expectTypeOf<StickyHeaderProps["padding"]>().toEqualTypeOf<
+    number[] | undefined
+  >();
 
   expectTypeOf<StickyHeader>().not.toBeAny();
   expectTypeOf<StickyHeader>().toEqualTypeOf<UniHelper.StickyHeader>();

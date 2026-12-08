@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("ChannelLive", () => {
   expectTypeOf<ChannelLiveProps>().toBeObject();
   expectTypeOf<ChannelLiveProps>().toEqualTypeOf<UniHelper.ChannelLiveProps>();
+  expectTypeOf<ChannelLiveProps["feedId"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<ChannelLive>().not.toBeAny();
   expectTypeOf<ChannelLive>().toEqualTypeOf<UniHelper.ChannelLive>();

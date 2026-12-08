@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniDataVerticalMarqueeProps>();
+
+defineExpose(props);
 </script>
 
 <template>

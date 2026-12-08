@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<TextareaProps>();
+
+defineExpose(props);
 </script>
 
 <template>

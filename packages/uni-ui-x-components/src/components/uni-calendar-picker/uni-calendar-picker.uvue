@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniCalendarPickerProps>();
+
+defineExpose(props);
 </script>
 
 <template>

@@ -11,7 +11,41 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _MatchMediaProps = CommonProps;
+type _MatchMediaProps = CommonProps &
+  Partial<{
+    /**
+     * 页面宽度（px 为单位）。
+     */
+    width: string | number;
+    /**
+     * 页面最小宽度（px 为单位）。
+     */
+    minWidth: string | number;
+    /**
+     * 页面最大宽度（px 为单位）。
+     */
+    maxWidth: string | number;
+    /**
+     * 页面高度（px 为单位）。
+     */
+    height: string | number;
+    /**
+     * 页面最小高度（px 为单位）。
+     */
+    minHeight: string | number;
+    /**
+     * 页面最大高度（px 为单位）。
+     */
+    maxHeight: string | number;
+    /**
+     * 屏幕方向。
+     *
+     * portrait 竖屏。
+     *
+     * landscape 横屏。
+     */
+    orientation: "portrait" | "landscape";
+  }>;
 
 type _MatchMedia = DefineComponent<_MatchMediaProps>;
 

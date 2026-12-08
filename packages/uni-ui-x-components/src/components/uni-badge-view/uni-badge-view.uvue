@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniBadgeViewProps>();
+
+defineExpose(props);
 </script>
 
 <template>

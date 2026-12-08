@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<IconProps>();
+
+defineExpose(props);
 </script>
 
 <template>

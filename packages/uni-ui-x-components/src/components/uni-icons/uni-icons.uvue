@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniIconsProps>();
+
+defineExpose(props);
 </script>
 
 <template>

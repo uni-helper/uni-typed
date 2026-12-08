@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("RadioGroup", () => {
   expectTypeOf<RadioGroupProps>().toBeObject();
   expectTypeOf<RadioGroupProps>().toEqualTypeOf<UniHelper.RadioGroupProps>();
+  expectTypeOf<RadioGroupProps["name"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<RadioGroup>().not.toBeAny();
   expectTypeOf<RadioGroup>().toEqualTypeOf<UniHelper.RadioGroup>();

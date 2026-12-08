@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<NativeViewProps>();
+
+defineExpose(props);
 </script>
 
 <template>

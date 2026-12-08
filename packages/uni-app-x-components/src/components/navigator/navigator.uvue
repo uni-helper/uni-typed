@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<NavigatorProps>();
+
+defineExpose(props);
 </script>
 
 <template>

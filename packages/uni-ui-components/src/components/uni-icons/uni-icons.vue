@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniIconsProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

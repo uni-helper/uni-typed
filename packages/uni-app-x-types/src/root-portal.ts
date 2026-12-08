@@ -9,7 +9,13 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _RootPortalProps = CommonProps;
+type _RootPortalProps = CommonProps &
+  Partial<{
+    /**
+     * 是否从页面中脱离出来。
+     */
+    enable: boolean;
+  }>;
 
 type _RootPortal = DefineComponent<_RootPortalProps>;
 

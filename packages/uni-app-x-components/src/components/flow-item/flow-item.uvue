@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<FlowItemProps>();
+
+defineExpose(props);
 </script>
 
 <template>

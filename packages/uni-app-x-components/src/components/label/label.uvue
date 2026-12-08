@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<LabelProps>();
+
+defineExpose(props);
 </script>
 
 <template>

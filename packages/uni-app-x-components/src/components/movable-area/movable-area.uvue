@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<MovableAreaProps>();
+
+defineExpose(props);
 </script>
 
 <template>

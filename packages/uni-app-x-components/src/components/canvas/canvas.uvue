@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<CanvasProps>();
+
+defineExpose(props);
 </script>
 
 <template>

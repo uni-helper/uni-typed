@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("MovableArea", () => {
   expectTypeOf<MovableAreaProps>().toBeObject();
   expectTypeOf<MovableAreaProps>().toEqualTypeOf<UniHelper.MovableAreaProps>();
+  expectTypeOf<MovableAreaProps["scaleArea"]>().toEqualTypeOf<
+    boolean | undefined
+  >();
 
   expectTypeOf<MovableArea>().not.toBeAny();
   expectTypeOf<MovableArea>().toEqualTypeOf<UniHelper.MovableArea>();

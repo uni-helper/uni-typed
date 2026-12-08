@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniCardProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

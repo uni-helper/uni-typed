@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniComboboxProps>();
+
+defineExpose(props);
 </script>
 
 <template>

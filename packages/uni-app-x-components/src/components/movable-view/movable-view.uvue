@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<MovableViewProps>();
+
+defineExpose(props);
 </script>
 
 <template>

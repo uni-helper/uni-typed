@@ -23,6 +23,8 @@
 ## Gotchas
 
 - 数据源是官方文档仓库的 `docs/.vuepress/utils/utsComJson.json`，不是 HTML 页面。
+- `tsconfig.x.json` 的 `include` 含 `*.uvue`，`vueCompilerOptions.extensions` 含 `.uvue`。`pnpm typecheck` 的第二遍会检查包装组件模板。
+- 每个有自有属性的组件，测试固定至少一个属性的具体类型。只比 `UniHelper` 镜像抓不到缺失的属性。
 - Volar 用 `vue/jsx-runtime` 的 `JSX.IntrinsicElements` 检查内置标签。因此，与 Vue 内置元素重名的 14 个标签（view、text、input 等）必须同时声明该模块。只写 `GlobalComponents` 不生效。
 - `GlobalComponents` 的键用 PascalCase（`UniLink`）。`JSX.IntrinsicElements` / `IntrinsicElementAttributes` 的键才用标签原名；带连字符的键必须加引号。
 - kebab-case 绑定（`:hover-class`）不检查属性类型，这是 Vue 的限制；camelCase 绑定和 `v-bind` 对象才检查。

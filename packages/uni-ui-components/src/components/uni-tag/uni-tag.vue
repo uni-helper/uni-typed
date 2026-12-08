@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniTagProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

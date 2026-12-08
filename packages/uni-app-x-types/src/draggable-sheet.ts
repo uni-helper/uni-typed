@@ -9,7 +9,29 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _DraggableSheetProps = CommonProps;
+type _DraggableSheetProps = CommonProps &
+  Partial<{
+    /**
+     * 初始时占父容器的比例。
+     */
+    initialChildSize: number;
+    /**
+     * 最小时占父容器的比例。
+     */
+    minChildSize: number;
+    /**
+     * 最大时占父容器的比例。
+     */
+    maxChildSize: number;
+    /**
+     * 拖拽后是否自动对齐关键点。
+     */
+    snap: boolean;
+    /**
+     * 拖拽后对齐的关键点，无需包含最小和最大值。
+     */
+    snapSizes: number[];
+  }>;
 
 type _DraggableSheet = DefineComponent<_DraggableSheetProps>;
 

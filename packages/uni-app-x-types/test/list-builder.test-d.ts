@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("ListBuilder", () => {
   expectTypeOf<ListBuilderProps>().toBeObject();
   expectTypeOf<ListBuilderProps>().toEqualTypeOf<UniHelper.ListBuilderProps>();
+  expectTypeOf<ListBuilderProps["padding"]>().toEqualTypeOf<
+    number[] | undefined
+  >();
 
   expectTypeOf<ListBuilder>().not.toBeAny();
   expectTypeOf<ListBuilder>().toEqualTypeOf<UniHelper.ListBuilder>();

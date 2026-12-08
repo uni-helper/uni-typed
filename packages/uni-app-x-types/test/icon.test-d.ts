@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("Icon", () => {
   expectTypeOf<IconProps>().toBeObject();
   expectTypeOf<IconProps>().toEqualTypeOf<UniHelper.IconProps>();
+  expectTypeOf<IconProps["size"]>().toEqualTypeOf<number | undefined>();
 
   expectTypeOf<Icon>().not.toBeAny();
   expectTypeOf<Icon>().toEqualTypeOf<UniHelper.Icon>();

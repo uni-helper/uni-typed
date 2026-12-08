@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniEasyinputProps>();
+
+defineExpose(props);
 </script>
 
 <template>

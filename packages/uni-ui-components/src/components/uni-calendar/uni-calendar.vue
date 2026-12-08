@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<UniCalendarProps>();
+
+defineExpose<Record<string, unknown>>(props);
 </script>
 
 <template>

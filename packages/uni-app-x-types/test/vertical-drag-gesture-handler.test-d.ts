@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("VerticalDragGestureHandler", () => {
   expectTypeOf<VerticalDragGestureHandlerProps>().toBeObject();
   expectTypeOf<VerticalDragGestureHandlerProps>().toEqualTypeOf<UniHelper.VerticalDragGestureHandlerProps>();
+  expectTypeOf<VerticalDragGestureHandlerProps["tag"]>().toEqualTypeOf<
+    string | undefined
+  >();
 
   expectTypeOf<VerticalDragGestureHandler>().not.toBeAny();
   expectTypeOf<VerticalDragGestureHandler>().toEqualTypeOf<UniHelper.VerticalDragGestureHandler>();

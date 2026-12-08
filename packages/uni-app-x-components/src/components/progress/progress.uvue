@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<ProgressProps>();
+
+defineExpose(props);
 </script>
 
 <template>

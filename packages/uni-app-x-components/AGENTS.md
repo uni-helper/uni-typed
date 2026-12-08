@@ -15,5 +15,6 @@ uni-app-x 组件的 Vue SFC 封装。根仓库约定见 [../../AGENTS.md](../../
 ## Gotchas
 
 - `.uvue` 的 `script` 用 `lang="ts"`，与类型包的适用范围一致。
+- 包装组件用 `defineExpose(props)` 暴露属性。`unicloud-db` 另用 Proxy 转发元素方法。`tsconfig.x.json` 会检查这些模板。
 - 项目要用 `pages.json` 的 `easycom.custom` 把标签指向 `node_modules/@uni-helper/uni-app-x-components/src/components/*`。官方文档说 `node_modules` 下的 easycom 可能报错。报错时把目录复制到 `uni_modules`。
 - 封装会多一层节点。需要 `flatten`、原生对象访问（`getAndroidView`）或拍平性能的场景，直接用内置标签。

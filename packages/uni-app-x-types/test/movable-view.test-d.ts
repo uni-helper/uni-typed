@@ -9,6 +9,9 @@ import type { ComponentInternalInstance } from "vue";
 describe("MovableView", () => {
   expectTypeOf<MovableViewProps>().toBeObject();
   expectTypeOf<MovableViewProps>().toEqualTypeOf<UniHelper.MovableViewProps>();
+  expectTypeOf<MovableViewProps["direction"]>().toEqualTypeOf<
+    "all" | "vertical" | "horizontal" | "none" | undefined
+  >();
 
   expectTypeOf<MovableView>().not.toBeAny();
   expectTypeOf<MovableView>().toEqualTypeOf<UniHelper.MovableView>();

@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<StickySectionProps>();
+
+defineExpose(props);
 </script>
 
 <template>

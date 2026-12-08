@@ -11,7 +11,30 @@ import type { CommonProps } from "./common";
  * |
  * [Cloudflare 使用说明](https://uni-typed.pages.dev/)
  */
-type _IconProps = CommonProps;
+type _IconProps = CommonProps &
+  Partial<{
+    /**
+     * icon的类型，有效值：success, success_no_circle, info, warn, waiting, cancel, download, search, clear。
+     */
+    type:
+      | "success"
+      | "success_no_circle"
+      | "info"
+      | "warn"
+      | "waiting"
+      | "cancel"
+      | "download"
+      | "search"
+      | "clear";
+    /**
+     * icon的大小，单位px。
+     */
+    size: number;
+    /**
+     * icon的颜色，同css的color。
+     */
+    color: string;
+  }>;
 
 type _Icon = DefineComponent<_IconProps>;
 

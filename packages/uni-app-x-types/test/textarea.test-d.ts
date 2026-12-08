@@ -10,6 +10,9 @@ describe("Textarea", () => {
   expectTypeOf<TextareaProps>().toBeObject();
   expectTypeOf<TextareaProps>().toEqualTypeOf<UniHelper.TextareaProps>();
   expectTypeOf<TextareaProps["name"]>().toEqualTypeOf<string | undefined>();
+  expectTypeOf<TextareaProps["maxlength"]>().toEqualTypeOf<
+    string | number | undefined
+  >();
 
   expectTypeOf<Textarea>().not.toBeAny();
   expectTypeOf<Textarea>().toEqualTypeOf<UniHelper.Textarea>();

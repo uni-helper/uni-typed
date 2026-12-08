@@ -9,6 +9,7 @@ import type { ComponentInternalInstance } from "vue";
 describe("VoipRoom", () => {
   expectTypeOf<VoipRoomProps>().toBeObject();
   expectTypeOf<VoipRoomProps>().toEqualTypeOf<UniHelper.VoipRoomProps>();
+  expectTypeOf<VoipRoomProps["openid"]>().toEqualTypeOf<string | undefined>();
 
   expectTypeOf<VoipRoom>().not.toBeAny();
   expectTypeOf<VoipRoom>().toEqualTypeOf<UniHelper.VoipRoom>();

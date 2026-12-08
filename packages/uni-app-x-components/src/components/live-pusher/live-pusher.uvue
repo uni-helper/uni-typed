@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<LivePusherProps>();
+
+defineExpose(props);
 </script>
 
 <template>

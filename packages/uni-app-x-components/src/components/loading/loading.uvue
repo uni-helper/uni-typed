@@ -6,6 +6,8 @@ defineOptions({
 });
 
 const props = defineProps<LoadingProps>();
+
+defineExpose(props);
 </script>
 
 <template>

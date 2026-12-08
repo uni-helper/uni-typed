@@ -65,7 +65,7 @@ type _SliderProps = CommonProps &
      *
      * 默认为 28
      */
-    blockSize: number;
+    blockSize: number | null;
     /**
      * slider 的滑块背景颜色 (vapor 模式请使用 thumb-class)
      */
@@ -96,6 +96,18 @@ type _SliderProps = CommonProps &
      * slider 滑块样式类名
      */
     thumbClass: string;
+    /**
+     * 滑块左侧已选择部分的线条颜色。
+     *
+     * 默认为 "#007aff"
+     */
+    activeColor: string;
+    /**
+     * 滑块的颜色。已废弃，请改用 foreColor。
+     *
+     * 默认为 "#ffffff"
+     */
+    blockColor: string;
     /**
      * 完成一次拖动后触发的事件，event.detail = {value: value}
      */

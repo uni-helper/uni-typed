@@ -39,3 +39,24 @@ import { View } from "@uni-helper/uni-app-x-components";
 
 - 官方文档说明 `node_modules` 下的 easycom 可能报错。报错时把 `src/components` 复制到项目的 `uni_modules`。
 - 封装会多一层节点。需要 `flatten`、`getAndroidView` 或拍平性能的场景，直接用内置标签。
+
+## 实例
+
+包装组件用 `defineExpose` 暴露 props。`unicloud-db` 另转发元素方法。用 `ref` 读取即可：
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { UnicloudDb, type UnicloudDbInstance } from "@uni-helper/uni-cloud-x-components";
+
+const db = ref<UnicloudDbInstance>();
+
+const load = () => {
+  db.value?.loadData();
+};
+</script>
+
+<template>
+  <UnicloudDb ref="db" collection="users" />
+</template>
+```
