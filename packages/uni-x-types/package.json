@@ -1,6 +1,6 @@
 {
   "name": "@uni-helper/uni-x-types",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "为 uni-app-x、uni-ui-x 和 uni-cloud 组件提供 TypeScript 类型",
   "keywords": [
     "uni-app",
