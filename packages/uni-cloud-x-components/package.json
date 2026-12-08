@@ -1,6 +1,6 @@
 {
   "name": "@uni-helper/uni-cloud-x-components",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "带有 TypeScript 类型的 uni-app-x unicloud-db 组件",
   "keywords": [
     "uni-app",
